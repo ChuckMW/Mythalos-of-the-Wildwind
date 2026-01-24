@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b2fqhipl2r54t"]
+[gd_scene load_steps=14 format=3 uid="uid://bax0x2mswgnpw"]
 
 [ext_resource type="FontFile" uid="uid://o7gqnagfnby2" path="res://GUI/fonts/Abaddon Bold.ttf" id="1_hqllu"]
 [ext_resource type="Texture2D" uid="uid://cgsvi1hd4ou18" path="res://addons/michael_games_editor_plugins/assets/cursor.png" id="3_cpjwg"]

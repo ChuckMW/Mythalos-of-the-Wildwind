@@ -4,7 +4,7 @@ const BOOMERANG = preload("res://Player/boomerang.tscn")
 const BOMB = preload("res://Interactables/bomb/bomb.tscn")
 
 var abilities : Array[ String ] = [
-	"BOOMERANG", "GRAPPLE", "BOW", "BOMB"
+	"", "", "", "" # BOOMERANG, GRAPPLE, ARROW, BOMB
 ]
 
 var selected_ability : int = 0
@@ -16,6 +16,7 @@ var boomerang_instance : Boomerang = null
 @onready var idle: State_Idle = $"../StateMachine/Idle"
 @onready var walk: State_Walk = $"../StateMachine/Walk"
 @onready var bow: State_Bow = $"../StateMachine/Bow"
+@onready var grapple: State_Grapple = $"../StateMachine/Grapple"
 
 
 
@@ -23,6 +24,21 @@ func _ready() -> void:
 	player = PlayerManager.player
 	PlayerHud.update_arrow_count( player.arrow_count )
 	PlayerHud.update_bomb_count( player.bomb_count )
+	setup_abilities()
+	SaveManager.game_loaded.connect( _on_game_loaded )
+	PlayerManager.INVENTORY_DATA.ability_acquired.connect( _on_ability_acquired )
+	pass
+
+
+
+func setup_abilities( select_index : int = 0 ) -> void:
+	# Update Pause Menu
+	PauseMenu.update_ability_items( abilities )
+	# Update Player HUD
+	PlayerHud.update_ability_items( abilities )
+	selected_ability = select_index - 1
+	toggle_ability()
+	pass
 
 
 
@@ -32,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			0:
 				boomerang_ability()
 			1:
-				print("Grapple hook!")
+				grapple_ability()
 			2:
 				bow_ability()
 			3:
@@ -43,7 +59,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func toggle_ability() -> void:
+	if abilities.count( "" ) == abilities.size():
+		return
 	selected_ability = wrapi( selected_ability + 1, 0, 4 )
+	while abilities[ selected_ability ] == "":
+		selected_ability = wrapi( selected_ability + 1, 0, 4 )
 	PlayerHud.update_ability_ui( selected_ability )
 	pass
 
@@ -71,8 +91,6 @@ func bomb_ability() -> void:
 	elif state_machine.current_state == idle or state_machine.current_state == walk:
 		# Decrease # of bombs
 		player.bomb_count -= 1
-		# Update Player HUD
-		PlayerHud.update_bomb_count( player.bomb_count )
 		# Instantiate a new bomb
 		# Player lift/carry bomb
 		lift.start_anim_late = true
@@ -91,7 +109,39 @@ func bow_ability() -> void:
 		return
 	elif state_machine.current_state == idle or state_machine.current_state == walk:
 		player.arrow_count -= 1
-		PlayerHud.update_arrow_count( player.arrow_count )
 		player.state_machine.change_state( bow )
 		pass
+	pass
+
+
+func grapple_ability() -> void:
+	if state_machine.current_state == idle or state_machine.current_state == walk:
+		player.state_machine.change_state( grapple )
+		pass
+	pass
+
+
+
+func _on_game_loaded() -> void:
+	var new_abilities = SaveManager.current_save.abilities
+	abilities.clear()
+	for i in new_abilities:
+		abilities.append( i )
+	setup_abilities()
+	pass
+
+
+func _on_ability_acquired( _ability : AbilityItemData ) -> void:
+	print( "Give abillity: ", _ability.type )
+	# BOOMERANG, GRAPPLE, ARROW, BOMB
+	match _ability.type:
+		_ability.Type.BOOMERANG:
+			abilities[0] = "BOOMERANG"
+		_ability.Type.GRAPPLE:
+			abilities[1] = "GRAPPLE"
+		_ability.Type.ARROW:
+			abilities[2] = "ARROW"
+		_ability.Type.BOMB:
+			abilities[3] = "BOMB"
+	setup_abilities( selected_ability )
 	pass

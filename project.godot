@@ -10,12 +10,11 @@ config_version=5
 
 [application]
 
-config/name="New_Game"
-config/version="0.1"
+config/name="AARPG Tutorial"
 run/main_scene="res://title_scene/title_scene.tscn"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/show_image=false
-config/icon="uid://jquio1mxdgjw"
+config/icon="res://aarpg-tutorial-icon.png"
 
 [autoload]
 
@@ -38,10 +37,6 @@ window/size/viewport_height=270
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="viewport"
-
-[dotnet]
-
-project/assembly_name="AARPG Tutorial"
 
 [editor_plugins]
 
@@ -154,7 +149,9 @@ switch_ability={
 2d_physics/layer_1="Player"
 2d_physics/layer_2="PlayerHurt"
 2d_physics/layer_3="PlayerInteract"
+2d_physics/layer_4="GrappleObstacles"
 2d_physics/layer_5="Walls"
+2d_physics/layer_6="GrapplePoints"
 2d_physics/layer_9="Enemy"
 
 [rendering]
