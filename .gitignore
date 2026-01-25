@@ -13,14 +13,4 @@ export_presets.cfg
 .mono/
 data_*/
 mono_crash.*.json
-Items/a_ninja_suit.tres
-Items/a_tunic.tres
-Items/ability_arrow.tres
-Items/ability_bomb.tres
-Items/ability_boomerang.tres
-Items/ability_grapple.tres
-Items/arrow.tres
-Items/bomb.tres
-Items/gem.tres
-Items/potion.tres
-Items/w_iron_sword.tres
+

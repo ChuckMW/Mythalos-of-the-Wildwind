@@ -1,19 +1,19 @@
-[gd_scene load_steps=15 format=4 uid="uid://7egb2012ff3b"]
+[gd_scene load_steps=15 format=4 uid="uid://bb62awlhww5ur"]
 
-[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_t4c53"]
-[ext_resource type="PackedScene" uid="uid://cq32mohonpsw3" path="res://Tile Maps/grass-tiles-01.tscn" id="3_rjvdv"]
-[ext_resource type="PackedScene" uid="uid://cwby8egx8vwx2" path="res://quests/utility_nodes/quest_activated_switch.tscn" id="4_8g0s5"]
-[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="4_b5wk2"]
-[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="4_loexg"]
-[ext_resource type="Texture2D" uid="uid://d01qv0qqg01ba" path="res://Tile Maps/Sprites/Grass-01.png" id="4_t6rks"]
-[ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="5_7m18i"]
-[ext_resource type="PackedScene" uid="uid://bxnynmne8hsl2" path="res://Enemies/goblin/goblin.tscn" id="5_xqwo5"]
-[ext_resource type="Texture2D" uid="uid://fwby631k8pda" path="res://Tile Maps/Sprites/dungeon_entrance.png" id="5_xv5ie"]
-[ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="6_7wr3y"]
-[ext_resource type="PackedScene" uid="uid://cf0a8hxch6kfd" path="res://Props/pot/pot.tscn" id="7_y3q1t"]
+[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_46cu8"]
+[ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="2_vsw80"]
+[ext_resource type="PackedScene" uid="uid://cq32mohonpsw3" path="res://Tile Maps/grass-tiles-01.tscn" id="3_yxipe"]
+[ext_resource type="PackedScene" uid="uid://cwby8egx8vwx2" path="res://quests/utility_nodes/quest_activated_switch.tscn" id="4_x4rpn"]
+[ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="5_6o4vc"]
+[ext_resource type="Texture2D" uid="uid://d01qv0qqg01ba" path="res://Tile Maps/Sprites/Grass-01.png" id="6_82tkx"]
+[ext_resource type="Texture2D" uid="uid://fwby631k8pda" path="res://Tile Maps/Sprites/dungeon_entrance.png" id="7_d2xh0"]
+[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="8_5pa0r"]
+[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="9_ulpii"]
+[ext_resource type="PackedScene" uid="uid://bxnynmne8hsl2" path="res://Enemies/goblin/goblin.tscn" id="10_shyqb"]
+[ext_resource type="PackedScene" uid="uid://cf0a8hxch6kfd" path="res://Props/pot/pot.tscn" id="11_2hwv3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n2ps0"]
-texture = ExtResource("4_t6rks")
+texture = ExtResource("6_82tkx")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -474,7 +474,7 @@ texture_region_size = Vector2i(32, 32)
 15:7/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_52cmm"]
-texture = ExtResource("5_xv5ie")
+texture = ExtResource("7_d2xh0")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -506,17 +506,17 @@ sources/1 = SubResource("TileSetAtlasSource_52cmm")
 
 [node name="01" type="Node2D"]
 y_sort_enabled = true
-script = ExtResource("1_t4c53")
-music = ExtResource("6_7wr3y")
+script = ExtResource("1_46cu8")
+music = ExtResource("2_vsw80")
 
-[node name="grass-tiles-01" parent="." instance=ExtResource("3_rjvdv")]
+[node name="grass-tiles-01" parent="." instance=ExtResource("3_yxipe")]
 tile_map_data = PackedByteArray("AAD/////AAACAAQAAAD//wAAAAACAAUAAAD//wEAAAACAAYAAAD//wIAAAANAAQAAAD//wMAAAANAAUAAAD//wQAAAANAAUAAAD//wUAAAANAAUAAAD//wYAAAANAAUAAAD//wcAAAANAAUAAAD//wgAAAANAAUAAAD//wkAAAANAAUAAAAAAP//AAADAAQAAAAAAAAAAAADAAUAAAAAAAEAAAADAAYAAAAAAAIAAAAOAAQAAAAAAAMAAAAOAAUAAAAAAAQAAAAOAAUAAAAAAAUAAAAOAAUAAAAAAAYAAAAOAAUAAAAAAAcAAAAOAAUAAAAAAAgAAAAOAAUAAAAAAAkAAAAOAAUAAAABAP//AAAEAAQAAAABAAAAAAAEAAUAAAABAAEAAAAEAAYAAAABAAIAAAACAAAAAAABAAMAAAACAAAAAAABAAQAAAACAAAAAAABAAUAAAACAAAAAAABAAYAAAACAAAAAAABAAcAAAACAAAAAAABAAgAAAACAAAAAAABAAkAAAAKAAQAAAACAP//AAADAAQAAAACAAAAAAADAAUAAAACAAEAAAADAAYAAAACAAIAAAADAAAAAAACAAMAAAADAAAAAAACAAQAAAADAAAAAAACAAUAAAADAAAAAAACAAYAAAADAAAAAAACAAcAAAADAAAAAAACAAgAAAADAAAAAAACAAkAAAALAAQAAAADAP//AQAAAAAAAAADAAAAAQAAAAEAAAADAAEAAQAAAAIAAAADAAIAAAADAAAAAAADAAMAAAADAAAAAAADAAQAAAADAAAAAAADAAUAAAADAAAAAAADAAYAAAADAAAAAAADAAcAAAADAAAAAAADAAgAAAADAAAAAAADAAkAAAAMAAQAAAAEAP//AQABAAAAAAAEAAAAAQABAAEAAAAEAAEAAQABAAIAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAANAAQAAAAFAP//AQACAAAAAAAFAAAAAQACAAEAAAAFAAEAAQACAAIAAAAFAAIAAAABAAAAAAAFAAMAAAABAAAAAAAFAAQAAAABAAAAAAAFAAUAAAABAAAAAAAFAAYAAAABAAAAAAAFAAcAAAABAAAAAAAFAAgAAAABAAAAAAAFAAkAAAANAAQAAAAGAP//AAAEAAQAAAAGAAAAAAAEAAUAAAAGAAEAAAAEAAYAAAAGAAIAAAACAAAAAAAGAAMAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAACAAAAAAAGAAYAAAACAAAAAAAGAAcAAAACAAAAAAAGAAgAAAACAAAAAAAGAAkAAAAOAAQAAAAHAP//AAACAAQAAAAHAAAAAAACAAUAAAAHAAEAAAACAAYAAAAHAAIAAAADAAAAAAAHAAMAAAADAAAAAAAHAAQAAAADAAAAAAAHAAUAAAADAAAAAAAHAAYAAAADAAAAAAAHAAcAAAADAAAAAAAHAAgAAAADAAAAAAAHAAkAAAAAAAIAAAAIAP//AAADAAQAAAAIAAAAAAADAAUAAAAIAAEAAAADAAYAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAIAAAAJAP//AAAEAAQAAAAJAAAAAAAEAAUAAAAJAAEAAAAEAAYAAAAJAAIAAAABAAAAAAAJAAMAAAABAAAAAAAJAAQAAAABAAAAAAAJAAUAAAABAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAJAAgAAAABAAAAAAAJAAkAAAAKAAQAAAAKAP//AAACAAQAAAAKAAAAAAACAAUAAAAKAAEAAAACAAYAAAAKAAIAAAACAAAAAAAKAAMAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAACAAAAAAAKAAYAAAACAAAAAAAKAAcAAAACAAAAAAAKAAgAAAACAAAAAAAKAAkAAAALAAQAAAALAP//AAAEAAQAAAALAAAAAAAEAAUAAAALAAEAAAAEAAYAAAALAAIAAAADAAAAAAALAAMAAAADAAAAAAALAAQAAAADAAAAAAALAAUAAAADAAAAAAALAAYAAAADAAAAAAALAAcAAAADAAAAAAALAAgAAAADAAAAAAALAAkAAAAMAAQAAAAMAP//AAACAAQAAAAMAAAAAAACAAUAAAAMAAEAAAADAAYAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAANAAQAAAANAP//AAACAAQAAAANAAAAAAACAAUAAAANAAEAAAACAAYAAAANAAIAAAABAAAAAAANAAMAAAABAAAAAAANAAQAAAABAAAAAAANAAUAAAABAAAAAAANAAYAAAABAAAAAAANAAcAAAABAAAAAAANAAgAAAABAAAAAAANAAkAAAAOAAQAAAAOAP//AAADAAQAAAAOAAAAAAADAAUAAAAOAAEAAAADAAYAAAAOAAIAAAAKAAQAAAAOAAMAAAAKAAYAAAAOAAQAAAAKAAcAAAAOAAUAAAACAAAAAAAOAAYAAAACAAAAAAAOAAcAAAACAAAAAAAOAAgAAAAKAAQAAAAOAAkAAAAKAAUAAAAPAP//AAAEAAQAAAAPAAAAAAAEAAUAAAAPAAEAAAAEAAYAAAAPAAIAAAALAAQAAAAPAAMAAAALAAYAAAAPAAQAAAALAAcAAAAPAAUAAAADAAAAAAAPAAYAAAADAAAAAAAPAAcAAAADAAAAAAAPAAgAAAALAAQAAAAPAAkAAAALAAUAAAA=")
 
-[node name="QuestActivatedSwitch" parent="." instance=ExtResource("4_8g0s5")]
+[node name="QuestActivatedSwitch" parent="." instance=ExtResource("4_x4rpn")]
 position = Vector2(118, 30)
 remove_when_activated = true
 free_on_remove = true
-linked_quest = ExtResource("5_7m18i")
+linked_quest = ExtResource("5_6o4vc")
 settings_summary = "UPDATE QUEST:
 Quest: Recover Lost Magical Flute
 Checking if player has quest"
@@ -529,48 +529,84 @@ tile_map_data = PackedByteArray("AAADAP//AAACAAQAAAADAAAAAAACAAUAAAADAAEAAAACAAY
 tile_set = SubResource("TileSet_8axs6")
 rendering_quadrant_size = 32
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("4_loexg")]
+[node name="PlayerSpawn" parent="." instance=ExtResource("8_5pa0r")]
 position = Vector2(254, 197)
 
-[node name="LevelTransition" parent="." instance=ExtResource("4_b5wk2")]
+[node name="LevelTransition" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(256, 320)
 level = "res://Levels/Area01/02.tscn"
 side = 3
 
-[node name="LevelTransition2" parent="." instance=ExtResource("4_b5wk2")]
+[node name="LevelTransition2" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(512, 208)
 level = "res://Levels/Area01/03.tscn"
 size = 3
 side = 1
 
-[node name="LevelTransition3" parent="." instance=ExtResource("4_b5wk2")]
+[node name="LevelTransition3" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(144, 56)
 level = "res://Levels/Dungeon01/01.tscn"
 center_player = true
 size = 3
 side = 2
 
-[node name="Goblin" parent="." instance=ExtResource("5_xqwo5")]
-position = Vector2(60, 263)
+[node name="Goblin" parent="." instance=ExtResource("10_shyqb")]
+position = Vector2(46, 118)
 hp = 1
 xp_reward = null
 
-[node name="Goblin2" parent="." instance=ExtResource("5_xqwo5")]
-position = Vector2(393, 111)
+[node name="Goblin2" parent="." instance=ExtResource("10_shyqb")]
+position = Vector2(396, 114)
 hp = 1
 xp_reward = 50
 
-[node name="Pot2" parent="." instance=ExtResource("7_y3q1t")]
-position = Vector2(200, 215)
+[node name="Goblin3" parent="." instance=ExtResource("10_shyqb")]
+position = Vector2(46, 84)
+hp = 1
+xp_reward = 50
 
-[node name="Pot3" parent="." instance=ExtResource("7_y3q1t")]
-position = Vector2(224, 192)
+[node name="Goblin4" parent="." instance=ExtResource("10_shyqb")]
+position = Vector2(46, 147)
+hp = 1
+xp_reward = 50
 
-[node name="Pot4" parent="." instance=ExtResource("7_y3q1t")]
-position = Vector2(200, 193)
+[node name="Goblin5" parent="." instance=ExtResource("10_shyqb")]
+position = Vector2(46, 173)
+hp = 1
+xp_reward = 50
 
-[node name="Pot5" parent="." instance=ExtResource("7_y3q1t")]
-position = Vector2(212, 200)
+[node name="Pot8" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(54, 207)
 
-[node name="Pot6" parent="." instance=ExtResource("7_y3q1t")]
-position = Vector2(223, 215)
+[node name="Pot9" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 202)
+
+[node name="Pot10" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(36, 212)
+
+[node name="Pot11" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 173)
+
+[node name="Pot12" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 159)
+
+[node name="Pot13" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 188)
+
+[node name="Pot7" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 146)
+
+[node name="Pot2" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 119)
+
+[node name="Pot3" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 133)
+
+[node name="Pot4" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 90)
+
+[node name="Pot5" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 76)
+
+[node name="Pot6" parent="." instance=ExtResource("11_2hwv3")]
+position = Vector2(70, 105)
