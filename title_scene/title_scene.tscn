@@ -1,53 +1,19 @@
-[gd_scene load_steps=13 format=4 uid="uid://5t7fprdld7j"]
+[gd_scene load_steps=15 format=4 uid="uid://5t7fprdld7j"]
 
 [ext_resource type="Script" uid="uid://c2mayusmuuk6r" path="res://title_scene/title_scene.gd" id="1_lt026"]
 [ext_resource type="AudioStream" uid="uid://cph6d67x0q2hx" path="res://title_scene/audio/waves.mp3" id="2_1kmx1"]
 [ext_resource type="PackedScene" uid="uid://b4jqibhvnwmda" path="res://Interactables/dungeon/pushable_statue.tscn" id="2_e3llm"]
-[ext_resource type="Texture2D" uid="uid://ddmcvrb1ufo3g" path="res://title_scene/sprites/title.png" id="3_l4xkg"]
 [ext_resource type="AudioStream" uid="uid://bs7rsijo2pb3f" path="res://title_scene/audio/menu_focus.wav" id="3_w8rst"]
 [ext_resource type="AudioStream" uid="uid://08aqunggwta1" path="res://title_scene/audio/menu_select.wav" id="4_i0vak"]
+[ext_resource type="PackedScene" uid="uid://cq32mohonpsw3" path="res://Tile Maps/grass-tiles-01.tscn" id="5_1a1kh"]
 [ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="5_e557l"]
-[ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="5_gqgka"]
+[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="8_1falw"]
 [ext_resource type="PackedScene" uid="uid://dhr1wkvl1431s" path="res://title_scene/splash_scene.tscn" id="8_hlrge"]
-
-[sub_resource type="Animation" id="Animation_dt7ym"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_qq4i3"]
-resource_name = "default"
-length = 5.0
-loop_mode = 1
-step = 0.05
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_vfnot"]
-_data = {
-&"RESET": SubResource("Animation_dt7ym"),
-&"default": SubResource("Animation_qq4i3")
-}
+[ext_resource type="Resource" uid="uid://csvi3x1wp3gy6" path="res://npc/00_npcs/npc_01.tres" id="9_xyq50"]
+[ext_resource type="PackedScene" uid="uid://dapdr3ojo2pha" path="res://npc/npc_behavior_wander.tscn" id="10_e0tql"]
+[ext_resource type="PackedScene" uid="uid://b22o8rtjyby8c" path="res://Interactables/dialog/dialog_interaction.tscn" id="11_m28gh"]
+[ext_resource type="Script" uid="uid://7qrcj0xrfdwc" path="res://Interactables/dialog/scripts/dialog_text.gd" id="12_ew1n5"]
+[ext_resource type="Resource" uid="uid://cdc3sykvmnn27" path="res://npc/00_npcs/00_hero.tres" id="13_tvcic"]
 
 [node name="TitleScene" type="Node2D"]
 script = ExtResource("1_lt026")
@@ -55,8 +21,8 @@ music = ExtResource("2_1kmx1")
 button_focus_audio = ExtResource("3_w8rst")
 button_press_audio = ExtResource("4_i0vak")
 
-[node name="Dungeon Tiles 01" parent="." instance=ExtResource("5_gqgka")]
-tile_map_data = PackedByteArray("AAD/////AQAMAAcAAAD//wAAAQAMAAcAAAD//wEAAQAMAAcAAAD//wIAAQAMAAcAAAD//wMAAQAEAAUAAAD//wQAAQAEAAYAAAD//wUAAQAEAAcAAAD//wYAAQABAAIAAAD//wcAAQAAAAEAAAD//wgAAQAAAAcAAAD//wkAAQAMAAcAAAAAAP//AQAMAAcAAAAAAAAAAQAMAAcAAAAAAAEAAQAMAAcAAAAAAAIAAQAMAAcAAAAAAAMAAQAHAAUAAAAAAAQAAQAHAAYAAAAAAAUAAQAHAAcAAAAAAAYAAQADAAEAAAAAAAcAAQADAAIAAAAAAAgAAQADAAcAAAAAAAkAAQAMAAcAAAABAP//AQAMAAcAAAABAAAAAQAJAAAAAAABAAEAAQAJAAEAAAABAAIAAQAJAAIAAAABAAMAAQADAAQAAAABAAQAAQAMAAEAAAABAAUAAQAMAAIAAAABAAYAAQABAAEAAAABAAcAAQADAAEAAAABAAgAAQAMAAYAAAABAAkAAQAMAAcAAAACAP//AQAMAAcAAAACAAAAAQAKAAAAAAACAAEAAQAKAAEAAAACAAIAAQAKAAIAAAACAAMAAQAKAAMAAAACAAQAAQAHAAMAAAACAAUAAQAHAAQAAAACAAYAAQADAAIAAAACAAcAAQACAAAAAAACAAgAAQAMAAYAAAACAAkAAQAMAAcAAAADAP//AQAMAAcAAAADAAAAAQALAAAAAAADAAEAAQALAAEAAAADAAIAAQALAAIAAAADAAMAAQALAAMAAAADAAQAAQAIAAMAAAADAAUAAQAIAAQAAAADAAYAAQACAAIAAAADAAcAAQACAAAAAAADAAgAAQAMAAYAAAADAAkAAQAMAAcAAAAEAP//AQAMAAcAAAAEAAAAAQAEAAUAAAAEAAEAAQAEAAYAAAAEAAIAAQAEAAcAAAAEAAMAAQAAAAAAAAAEAAQAAQABAAEAAAAEAAUAAQADAAAAAAAEAAYAAQACAAAAAAAEAAcAAQADAAEAAAAEAAgAAQAAAAcAAAAEAAkAAQAMAAcAAAAFAP//AQAMAAcAAAAFAAAAAQAHAAUAAAAFAAEAAQAHAAYAAAAFAAIAAQAHAAcAAAAFAAMAAQAAAAIAAAAFAAQAAQAAAAAAAAAFAAUAAQADAAAAAAAFAAYAAQAAAAIAAAAFAAcAAQABAAEAAAAFAAgAAQADAAcAAAAFAAkAAQAMAAcAAAAGAP//AQAMAAcAAAAGAAAAAQAMAAAAAAAGAAEAAQAMAAEAAAAGAAIAAQAMAAIAAAAGAAMAAQACAAEAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAEAAAAGAAYAAQABAAEAAAAGAAcAAQABAAIAAAAGAAgAAQAMAAYAAAAGAAkAAQAMAAcAAAAHAP//AQAMAAcAAAAHAAAAAQAMAAAAAAAHAAEAAQAMAAEAAAAHAAIAAQAMAAIAAAAHAAMAAQABAAIAAAAHAAQAAQABAAEAAAAHAAUAAQADAAAAAAAHAAYAAQACAAEAAAAHAAcAAQABAAAAAAAHAAgAAQAMAAYAAAAHAAkAAQAMAAcAAAAIAP//AQAMAAcAAAAIAAAAAQAMAAAAAAAIAAEAAQAMAAEAAAAIAAIAAQAMAAIAAAAIAAMAAQADAAEAAAAIAAQAAQACAAIAAAAIAAUAAQACAAAAAAAIAAYAAQADAAAAAAAIAAcAAQABAAEAAAAIAAgAAQAMAAYAAAAIAAkAAQAMAAcAAAAJAP//AQAMAAcAAAAJAAAAAQAEAAUAAAAJAAEAAQAEAAYAAAAJAAIAAQAEAAcAAAAJAAMAAQADAAIAAAAJAAQAAQABAAIAAAAJAAUAAQACAAEAAAAJAAYAAQABAAIAAAAJAAcAAQACAAIAAAAJAAgAAQAAAAcAAAAJAAkAAQAMAAcAAAAKAP//AQAMAAcAAAAKAAAAAQAHAAUAAAAKAAEAAQAHAAYAAAAKAAIAAQAHAAcAAAAKAAMAAQABAAEAAAAKAAQAAQADAAEAAAAKAAUAAQACAAIAAAAKAAYAAQAAAAAAAAAKAAcAAQACAAEAAAAKAAgAAQADAAcAAAAKAAkAAQAMAAcAAAALAP//AQAMAAcAAAALAAAAAQANAAAAAAALAAEAAQANAAEAAAALAAIAAQANAAIAAAALAAMAAQANAAMAAAALAAQAAQAEAAMAAAALAAUAAQAEAAQAAAALAAYAAQACAAEAAAALAAcAAQACAAEAAAALAAgAAQAMAAYAAAALAAkAAQAMAAcAAAAMAP//AQAMAAcAAAAMAAAAAQAOAAAAAAAMAAEAAQAOAAEAAAAMAAIAAQAOAAIAAAAMAAMAAQAOAAMAAAAMAAQAAQAFAAMAAAAMAAUAAQAFAAQAAAAMAAYAAQADAAAAAAAMAAcAAQADAAIAAAAMAAgAAQAMAAYAAAAMAAkAAQAMAAcAAAANAP//AQAMAAcAAAANAAAAAQAPAAAAAAANAAEAAQAPAAEAAAANAAIAAQAPAAIAAAANAAMAAQACAAQAAAANAAQAAQAMAAEAAAANAAUAAQAMAAIAAAANAAYAAQADAAIAAAANAAcAAQADAAIAAAANAAgAAQAMAAYAAAANAAkAAQAMAAcAAAAOAP//AQAMAAcAAAAOAAAAAQAMAAcAAAAOAAEAAQAMAAcAAAAOAAIAAQAMAAcAAAAOAAMAAQAEAAUAAAAOAAQAAQAEAAYAAAAOAAUAAQAEAAcAAAAOAAYAAQABAAAAAAAOAAcAAQACAAIAAAAOAAgAAQAAAAcAAAAOAAkAAQAMAAcAAAAPAP//AQAMAAcAAAAPAAAAAQAMAAcAAAAPAAEAAQAMAAcAAAAPAAIAAQAMAAcAAAAPAAMAAQAHAAUAAAAPAAQAAQAHAAYAAAAPAAUAAQAHAAcAAAAPAAYAAQABAAIAAAAPAAcAAQABAAIAAAAPAAgAAQADAAcAAAAPAAkAAQAMAAcAAAA=")
+[node name="grass-tiles-01" parent="." instance=ExtResource("5_1a1kh")]
+tile_map_data = PackedByteArray("AAAAAAAAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAIAAAAKAAYAAAAAAAMAAAAKAAUAAAAAAAQAAAAKAAYAAAAAAAUAAAAKAAUAAAAAAAYAAAAKAAYAAAAAAAcAAAAKAAcAAAABAAAAAAANAAQAAAABAAEAAAAAAAEAAAABAAIAAAAAAAEAAAABAAMAAAAAAAEAAAABAAQAAAALAAUAAAABAAUAAAALAAUAAAABAAYAAAALAAYAAAABAAcAAAANAAcAAAACAAAAAAALAAQAAAACAAEAAAAAAAEAAAACAAIAAAAAAAEAAAACAAMAAAAAAAEAAAACAAQAAAAAAAEAAAACAAUAAAAAAAEAAAACAAYAAAAMAAYAAAACAAcAAAALAAcAAAADAAAAAAAMAAQAAAADAAEAAAAAAAEAAAADAAIAAAAAAAEAAAADAAMAAAAAAAEAAAADAAQAAAAAAAEAAAADAAUAAAAAAAEAAAADAAYAAAANAAYAAAADAAcAAAAMAAcAAAAEAAAAAAANAAQAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAEAAAAEAAMAAAAAAAEAAAAEAAQAAAAAAAEAAAAEAAUAAAAAAAEAAAAEAAYAAAALAAYAAAAEAAcAAAANAAcAAAAFAAAAAAALAAQAAAAFAAEAAAAAAAEAAAAFAAIAAAAAAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAMAAYAAAAFAAcAAAALAAcAAAAGAAAAAAAMAAQAAAAGAAEAAAAAAAEAAAAGAAIAAAAAAAEAAAAGAAMAAAAAAAEAAAAGAAQAAAAAAAEAAAAGAAUAAAAAAAEAAAAGAAYAAAANAAYAAAAGAAcAAAAMAAcAAAAHAAAAAAANAAQAAAAHAAEAAAAAAAEAAAAHAAIAAAAAAAEAAAAHAAMAAAAAAAEAAAAHAAQAAAAAAAEAAAAHAAUAAAAAAAEAAAAHAAYAAAALAAYAAAAHAAcAAAANAAcAAAAIAAAAAAALAAQAAAAIAAEAAAAAAAEAAAAIAAIAAAAAAAEAAAAIAAMAAAAAAAEAAAAIAAQAAAAAAAEAAAAIAAUAAAAAAAEAAAAIAAYAAAAMAAYAAAAIAAcAAAALAAcAAAAJAAAAAAAMAAQAAAAJAAEAAAAAAAEAAAAJAAIAAAAAAAEAAAAJAAMAAAAAAAEAAAAJAAQAAAAAAAEAAAAJAAUAAAAAAAEAAAAJAAYAAAANAAYAAAAJAAcAAAAMAAcAAAAKAAAAAAANAAQAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAALAAYAAAAKAAcAAAANAAcAAAALAAAAAAALAAQAAAALAAEAAAAAAAEAAAALAAIAAAAAAAEAAAALAAMAAAAAAAEAAAALAAQAAAAAAAEAAAALAAUAAAAAAAEAAAALAAYAAAAMAAYAAAALAAcAAAALAAcAAAAMAAAAAAAMAAQAAAAMAAEAAAAAAAEAAAAMAAIAAAAAAAEAAAAMAAMAAAAAAAEAAAAMAAQAAAAAAAEAAAAMAAUAAAAAAAEAAAAMAAYAAAANAAYAAAAMAAcAAAAMAAcAAAANAAAAAAANAAQAAAANAAEAAAAAAAEAAAANAAIAAAAAAAEAAAANAAMAAAAAAAEAAAANAAQAAAAAAAEAAAANAAUAAAAAAAEAAAANAAYAAAALAAYAAAANAAcAAAANAAcAAAAOAAAAAAAOAAQAAAAOAAEAAAAOAAUAAAAOAAIAAAAOAAYAAAAOAAMAAAAOAAUAAAAOAAQAAAAOAAYAAAAOAAUAAAAOAAUAAAAOAAYAAAAOAAYAAAAOAAcAAAAOAAcAAAA=")
 
 [node name="Props" type="Node2D" parent="."]
 
@@ -86,18 +52,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.516)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Control"]
-position = Vector2(247, 108)
-texture = ExtResource("3_l4xkg")
-hframes = 4
-vframes = 2
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Control/Sprite2D"]
-libraries = {
-"": SubResource("AnimationLibrary_vfnot")
-}
-autoplay = "default"
-
 [node name="ButtonNew" type="Button" parent="CanvasLayer/Control"]
 layout_mode = 1
 anchors_preset = 8
@@ -105,10 +59,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -66.0
-offset_top = 38.0
-offset_right = 66.0
-offset_bottom = 64.0
+offset_left = -140.0
+offset_top = 65.0
+offset_right = -8.0
+offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "new game"
@@ -120,18 +74,46 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -66.0
-offset_top = 68.0
-offset_right = 66.0
-offset_bottom = 94.0
+offset_left = 10.0
+offset_top = 65.0
+offset_right = 142.0
+offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "continue"
 
 [node name="SplashScene" parent="CanvasLayer" instance=ExtResource("8_hlrge")]
-
-[node name="PlayerSpawn" parent="." instance=ExtResource("5_e557l")]
-position = Vector2(240, 139)
+visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 max_polyphony = 4
+
+[node name="NPC" parent="." instance=ExtResource("8_1falw")]
+position = Vector2(238, 96)
+npc_resource = ExtResource("9_xyq50")
+
+[node name="NpcBehaviorWander" parent="NPC" instance=ExtResource("10_e0tql")]
+wander_range = 1
+
+[node name="DialogInteraction" parent="NPC" instance=ExtResource("11_m28gh")]
+
+[node name="DialogText" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("12_ew1n5")
+text = "
+Hi, [b]Hero[/b] is that you?"
+npc_info = ExtResource("9_xyq50")
+
+[node name="DialogText2" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("12_ew1n5")
+text = "
+[wave]Heck yeah it's me![/wave]"
+npc_info = ExtResource("13_tvcic")
+
+[node name="DialogText3" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("12_ew1n5")
+text = "Nice bro!
+Happy to have a hero!"
+npc_info = ExtResource("9_xyq50")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("5_e557l")]
+position = Vector2(266, 98)

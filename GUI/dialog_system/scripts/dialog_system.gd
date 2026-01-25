@@ -78,6 +78,9 @@ func advance_dialog() -> void:
 ## Show the dialog UI
 func show_dialog( _items : Array[ DialogItem ] ) -> void:
 	is_active = true
+	if _items.size() == 0:
+		hide_dialog()
+		return
 	if _items[0] is DialogCutscene:
 		dialog_ui.visible = false
 	else:
@@ -87,10 +90,7 @@ func show_dialog( _items : Array[ DialogItem ] ) -> void:
 	dialog_item_index = 0
 	get_tree().paused = true
 	await get_tree().process_frame
-	if dialog_items.size() == 0:
-		hide_dialog()
-	else:
-		start_dialog()
+	start_dialog()
 	pass
 
 
