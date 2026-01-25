@@ -1,8 +1,9 @@
 
 
 
-1)Speed potion and modify ability 
-2)New Map
-3)reconfigure shop 
-4)New missions
-5)New NPC's
+X) Initiate quest with Nero
+X) Quest should make the cave/dungeon available
+--) Fixed the Statue
+3) Connect/integtrate the boss into the quest
+4) Add a discoverable magical flute item
+5) Complete the quest by returning the flute to Nero (NPC)

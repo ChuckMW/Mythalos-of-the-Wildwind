@@ -50,6 +50,6 @@ func handle_input( _event: InputEvent ) -> State:
 
 
 
-func _on_animation_finished( _anim_name : String ) -> void:
+func _on_animation_finished( anim_name : String ) -> void:
 	next_state = idle
 	pass
