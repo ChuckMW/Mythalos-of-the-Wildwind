@@ -160,7 +160,7 @@ npc_info = ExtResource("17_soc3i")
 [node name="DialogText2" type="Node" parent="NPC2/DialogInteraction"]
 script = ExtResource("13_o0cyq")
 text = "
-[wave]Heck yeah it's me![/wave]"
+Good. Do I know you??"
 npc_info = ExtResource("14_3hi7o")
 
 [node name="DialogText3" type="Node" parent="NPC2/DialogInteraction"]
