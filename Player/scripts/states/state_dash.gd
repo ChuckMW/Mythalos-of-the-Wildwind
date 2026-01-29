@@ -18,16 +18,23 @@ func _ready():
 
 ## What happens when the player enters this State?
 func enter() -> void:
-	player.invulnerable = true
-	player.update_animation( "dash" )
-	player.animation_player.animation_finished.connect( _on_animation_finished )
-	direction = player.direction
-	if direction == Vector2.ZERO:
-		direction = player.cardinal_direction * -1
-	if dash_audio:
-		player.audio.stream = dash_audio
-		player.audio.play()
-	effect_timer = 0
+	# Only allow dash if Ninja Suit is equipped (armor slot)
+	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
+	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		player.invulnerable = true
+		player.update_animation( "dash" )
+		player.animation_player.animation_finished.connect( _on_animation_finished )
+		direction = player.direction
+		if direction == Vector2.ZERO:
+			direction = player.cardinal_direction * -1
+		if dash_audio:
+			player.audio.stream = dash_audio
+			player.audio.play()
+		effect_timer = 0
+	else:
+		# If not equipped, immediately return to idle
+		next_state = idle
+		player.update_animation("idle")
 	pass
 
 
@@ -60,7 +67,7 @@ func handle_input( _event: InputEvent ) -> State:
 
 
 
-func _on_animation_finished( anim_name : String ) -> void:
+func _on_animation_finished( _anim_name : String ) -> void:
 	next_state = idle
 	pass
 
