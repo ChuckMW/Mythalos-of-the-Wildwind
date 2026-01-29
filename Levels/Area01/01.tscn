@@ -552,26 +552,31 @@ side = 2
 
 [node name="Goblin" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(46, 118)
+persistent_id = "Goblin1"
 hp = 1
 xp_reward = null
 
 [node name="Goblin2" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(396, 114)
+persistent_id = "Goblin2"
 hp = 1
 xp_reward = 50
 
 [node name="Goblin3" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(46, 84)
+persistent_id = "Goblin3"
 hp = 1
 xp_reward = 50
 
 [node name="Goblin4" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(46, 147)
+persistent_id = "Goblin4"
 hp = 1
 xp_reward = 50
 
 [node name="Goblin5" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(46, 173)
+persistent_id = "Goblin5"
 hp = 1
 xp_reward = 50
 

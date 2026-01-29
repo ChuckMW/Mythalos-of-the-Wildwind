@@ -77,7 +77,7 @@ position = Vector2(73, 75)
 
 [node name="LevelTransition" parent="." instance=ExtResource("6_3ksva")]
 position = Vector2(288, 240)
-level = "uid://chcb2oelfl72f"
+level = "uid://dapl0rw2oa1tk"
 target_transition_area = "LevelTransition_Shop"
 center_player = true
 size = 1

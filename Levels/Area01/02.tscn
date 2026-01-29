@@ -92,7 +92,7 @@ side = 2
 
 [node name="LevelTransition_Shop" parent="." instance=ExtResource("8_0j6pc")]
 position = Vector2(416, 123)
-level = "uid://2p13wtrmfvqv"
+level = "uid://63uww1fw8sby"
 center_player = true
 size = 1
 side = 2

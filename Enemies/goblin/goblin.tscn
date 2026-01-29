@@ -662,16 +662,12 @@ _data = {
 [sub_resource type="Resource" id="Resource_qq6r0"]
 script = ExtResource("14_jdd1u")
 item = ExtResource("13_gq3d7")
-probability = 100.0
-min_amount = 1
 max_amount = 4
 
 [sub_resource type="Resource" id="Resource_g8f5j"]
 script = ExtResource("14_jdd1u")
 item = ExtResource("15_bpneo")
 probability = 33.0
-min_amount = 1
-max_amount = 1
 
 [sub_resource type="Animation" id="Animation_vruw5"]
 length = 0.001
@@ -738,6 +734,7 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_3l85o")
+persistent_id = "Goblin"
 
 [node name="HurtBox" parent="." instance=ExtResource("2_vb6ko")]
 position = Vector2(0, -7)

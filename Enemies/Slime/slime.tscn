@@ -716,16 +716,12 @@ _data = {
 [sub_resource type="Resource" id="Resource_qq6r0"]
 script = ExtResource("14_38yak")
 item = ExtResource("13_r5tfj")
-probability = 100.0
-min_amount = 1
 max_amount = 4
 
 [sub_resource type="Resource" id="Resource_g8f5j"]
 script = ExtResource("14_38yak")
 item = ExtResource("15_sn5fp")
 probability = 33.0
-min_amount = 1
-max_amount = 1
 
 [sub_resource type="Animation" id="Animation_vruw5"]
 length = 0.001
@@ -791,6 +787,7 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_daaqd")
+persistent_id = "Slime"
 xp_reward = 10
 
 [node name="HurtBox" parent="." instance=ExtResource("2_abt64")]

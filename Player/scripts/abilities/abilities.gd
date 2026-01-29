@@ -69,23 +69,28 @@ func toggle_ability() -> void:
 
 
 func boomerang_ability() -> void:
+	# Only allow boomerang if Ninja Suit is NOT equipped
+	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
+	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		return
 	if boomerang_instance != null:
 		return
-	
 	var _b = BOOMERANG.instantiate() as Boomerang
 	player.add_sibling( _b )
 	_b.global_position = player.global_position
-	
 	var throw_direction = player.direction
 	if throw_direction == Vector2.ZERO:
 		throw_direction = player.cardinal_direction
-	
 	_b.throw( throw_direction )
 	boomerang_instance = _b
 	pass
 
 
 func bomb_ability() -> void:
+	# Only allow bomb if Ninja Suit is NOT equipped
+	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
+	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		return
 	if player.bomb_count <= 0:
 		return
 	elif state_machine.current_state == idle or state_machine.current_state == walk:
@@ -94,30 +99,33 @@ func bomb_ability() -> void:
 		# Instantiate a new bomb
 		# Player lift/carry bomb
 		lift.start_anim_late = true
-		
 		var bomb : Node2D = BOMB.instantiate()
 		player.add_sibling( bomb )
 		bomb.global_position = player.global_position
-		
 		PlayerManager.interact_handled = false
 		var throwable : ThrowableBomb = bomb.find_child("Throwable")
 		throwable.player_interact()
 	pass
 
 func bow_ability() -> void:
+	# Only allow bow if Ninja Suit is NOT equipped
+	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
+	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		return
 	if player.arrow_count <= 0:
 		return
 	elif state_machine.current_state == idle or state_machine.current_state == walk:
 		player.arrow_count -= 1
 		player.state_machine.change_state( bow )
-		pass
 	pass
 
 
 func grapple_ability() -> void:
-	if state_machine.current_state == idle or state_machine.current_state == walk:
-		player.state_machine.change_state( grapple )
-		pass
+	# Only allow grapple if Ninja Suit is equipped (armor slot)
+	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
+	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		if state_machine.current_state == idle or state_machine.current_state == walk:
+			player.state_machine.change_state( grapple )
 	pass
 
 
