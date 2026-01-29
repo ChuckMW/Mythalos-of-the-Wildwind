@@ -20,15 +20,15 @@ position = Vector2(50, 183)
 
 [node name="Slime" parent="." instance=ExtResource("5_a0xf6")]
 position = Vector2(423, 96)
-persistent_id = "Slime1"
 
 [node name="Slime2" parent="." instance=ExtResource("5_a0xf6")]
 position = Vector2(267, 245)
-persistent_id = "Slime2"
 
 [node name="Slime3" parent="." instance=ExtResource("5_a0xf6")]
 position = Vector2(181, 76)
-persistent_id = "Slime3"
+
+[node name="Slime4" parent="." instance=ExtResource("5_a0xf6")]
+position = Vector2(181, 76)
 
 [node name="LevelTransition" parent="." instance=ExtResource("6_1jp51")]
 position = Vector2(0, 176)

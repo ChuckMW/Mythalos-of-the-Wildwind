@@ -26,7 +26,10 @@ var current_save : Dictionary = {
 	quests = [
 		#{ title = "not found", is_complete = false, completed_steps = [''] }
 	],
-	abilities = [ "", "", "", "" ]
+	abilities = [ "", "", "", "" 
+	]
+
+
 }
 
 
@@ -73,6 +76,8 @@ func load_game() -> void:
 	
 	PlayerManager.INVENTORY_DATA.parse_save_data( current_save.items )
 	QuestManager.current_quests = current_save.quests
+
+	
 	
 	await LevelManager.level_loaded
 	

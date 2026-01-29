@@ -6,6 +6,7 @@ var prev_state : EnemyState
 var current_state : EnemyState
 
 
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_DISABLED
 	pass

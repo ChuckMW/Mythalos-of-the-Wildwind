@@ -8,11 +8,6 @@ signal enemy_destroyed( hurt_box : HurtBox )
 
 
 
-# Unique ID for persistence (set in editor per enemy instance)
-@export var persistent_id : String = ""
-
-# Static dictionary to track killed enemies in runtime (session only)
-static var _killed_enemies := {}
 
 const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
 
@@ -34,12 +29,7 @@ var invulnerable : bool = false
 # Called when the node enters the scene tree for the first time.
 
 func _ready():
-	print("[Enemy] _ready for id:", persistent_id)
-	# If persistent_id is set and enemy is marked killed in this session, remove self
-	if persistent_id != "" and _killed_enemies.has(persistent_id):
-		print("[Enemy] Enemy already killed this session, queue_free:", persistent_id)
-		queue_free()
-		return
+	
 	state_machine.initialize(self)
 	player = PlayerManager.player
 	hit_box.damaged.connect(_take_damage)
@@ -47,6 +37,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+
 	pass
 
 
@@ -98,8 +89,5 @@ func _take_damage(hurt_box : HurtBox) -> void:
 	if hp > 0:
 		enemy_damaged.emit(hurt_box)
 	else:
-		# Mark as killed in runtime persistence if ID is set
-		if persistent_id != "":
-			print("[Enemy] Marking killed for id (session only):", persistent_id)
-			_killed_enemies[persistent_id] = true
+	
 		enemy_destroyed.emit(hurt_box)

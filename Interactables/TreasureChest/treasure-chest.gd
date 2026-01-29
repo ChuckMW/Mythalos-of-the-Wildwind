@@ -41,6 +41,7 @@ func player_interact() -> void:
 		return
 	is_open = true
 	is_open_data.set_value()
+	print(is_open_data.value)
 	animation_player.play("open_chest")
 	if item_data and quantity > 0:
 		PlayerManager.INVENTORY_DATA.add_item( item_data, quantity )
