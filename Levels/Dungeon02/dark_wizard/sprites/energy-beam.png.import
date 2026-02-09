@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpdp2jjw18el2"
-path="res://.godot/imported/energy-beam.png-a853e602924b41f52d8b4b7c9151a828.ctex"
+uid="uid://cm4xapijytp40"
+path="res://.godot/imported/energy-beam.png-2999b37c9c4fd2e3a48e8b54af1d4bcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/Dungeon01/dark_wizard/sprites/energy-beam.png"
-dest_files=["res://.godot/imported/energy-beam.png-a853e602924b41f52d8b4b7c9151a828.ctex"]
+source_file="res://Levels/Dungeon02/dark_wizard/sprites/energy-beam.png"
+dest_files=["res://.godot/imported/energy-beam.png-2999b37c9c4fd2e3a48e8b54af1d4bcb.ctex"]
 
 [params]
 

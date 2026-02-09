@@ -1,13 +1,12 @@
 class_name DarkWizardBoss extends Node2D
 
-const ENERGY_EXPLOSION_SCENE : PackedScene = preload( "res://Levels/Dungeon01/dark_wizard/energy_explosion.tscn" )
-const ENERGY_BALL_SCENE : PackedScene = preload( "res://Levels/Dungeon01/dark_wizard/energy_orb.tscn" )
-
+const ENERGY_EXPLOSION_SCENE : PackedScene = preload( "res://Levels/Dungeon02/dark_wizard/energy_explosion.tscn" )
+const ENERGY_BALL_SCENE : PackedScene = preload( "res://Levels/Dungeon02/dark_wizard/energy_orb.tscn" )
 @export var max_hp : int = 10
 var hp : int = 10
 
-var audio_hurt : AudioStream = preload("res://Levels/Dungeon01/dark_wizard/audio/boss_hurt.wav")
-var audio_shoot : AudioStream = preload("res://Levels/Dungeon01/dark_wizard/audio/boss_fireball.wav")
+var audio_hurt : AudioStream = preload("res://Levels/Dungeon02/dark_wizard/audio/boss_hurt.wav")
+var audio_shoot : AudioStream = preload("res://Levels/Dungeon02/dark_wizard/audio/boss_fireball.wav")
 
 var current_position : int = 0
 var positions : Array[ Vector2 ]

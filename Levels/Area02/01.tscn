@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://8o8qctaic2yw"]
+[gd_scene load_steps=15 format=4 uid="uid://cpo70gch76a0u"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_46cu8"]
 [ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="2_vsw80"]
@@ -534,84 +534,26 @@ position = Vector2(254, 197)
 
 [node name="LevelTransition" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(256, 320)
-level = "res://Levels/Area01/02.tscn"
+level = "uid://cmgjywwr5ji1g"
 side = 3
 
 [node name="LevelTransition2" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(512, 208)
-level = "res://Levels/Area01/03.tscn"
+level = "uid://dgmsl43adtq2b"
 size = 3
 side = 1
 
 [node name="LevelTransition3" parent="." instance=ExtResource("9_ulpii")]
 position = Vector2(144, 56)
-level = "res://Levels/Dungeon01/01.tscn"
+level = "res://Levels/Dungeon02/01.tscn"
 center_player = true
 size = 3
 side = 2
 
-[node name="Goblin" parent="." instance=ExtResource("10_shyqb")]
-position = Vector2(46, 118)
-persistent_id = "Goblin1"
-hp = 1
-xp_reward = null
-
 [node name="Goblin2" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(396, 114)
-persistent_id = "Goblin2"
 hp = 1
 xp_reward = 50
-
-[node name="Goblin3" parent="." instance=ExtResource("10_shyqb")]
-position = Vector2(46, 84)
-persistent_id = "Goblin3"
-hp = 1
-xp_reward = 50
-
-[node name="Goblin4" parent="." instance=ExtResource("10_shyqb")]
-position = Vector2(46, 147)
-persistent_id = "Goblin4"
-hp = 1
-xp_reward = 50
-
-[node name="Goblin5" parent="." instance=ExtResource("10_shyqb")]
-position = Vector2(46, 173)
-persistent_id = "Goblin5"
-hp = 1
-xp_reward = 50
-
-[node name="Pot8" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(54, 207)
-
-[node name="Pot9" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 202)
-
-[node name="Pot10" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(36, 212)
-
-[node name="Pot11" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 173)
-
-[node name="Pot12" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 159)
-
-[node name="Pot13" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 188)
-
-[node name="Pot7" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 146)
-
-[node name="Pot2" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 119)
-
-[node name="Pot3" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 133)
-
-[node name="Pot4" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 90)
-
-[node name="Pot5" parent="." instance=ExtResource("11_2hwv3")]
-position = Vector2(70, 76)
 
 [node name="Pot6" parent="." instance=ExtResource("11_2hwv3")]
 position = Vector2(70, 105)

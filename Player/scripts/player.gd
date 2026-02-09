@@ -10,7 +10,7 @@ var direction : Vector2 = Vector2.ZERO
 
 var invulnerable : bool = false
 var hp : int = 6
-var max_hp : int = 6
+var max_hp : int = 8
 
 var level : int = 1
 var xp : int = 0

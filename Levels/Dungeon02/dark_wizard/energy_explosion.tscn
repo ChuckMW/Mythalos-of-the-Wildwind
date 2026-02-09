@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://blm780dqttfb"]
+[gd_scene load_steps=6 format=3 uid="uid://byfxq7runonyv"]
 
-[ext_resource type="Material" uid="uid://b7nld0pj1g7cq" path="res://shaders and materials/light_material.tres" id="1_iypnu"]
-[ext_resource type="Texture2D" uid="uid://droi6y3sam6u4" path="res://Levels/Dungeon01/dark_wizard/sprites/energy-explosion.png" id="1_yvi6d"]
+[ext_resource type="Material" uid="uid://b7nld0pj1g7cq" path="res://shaders and materials/light_material.tres" id="1_qa4t8"]
+[ext_resource type="Texture2D" uid="uid://b7cdleyqhk7r1" path="res://Levels/Dungeon02/dark_wizard/sprites/energy-explosion.png" id="2_sueej"]
 
 [sub_resource type="Animation" id="Animation_s8dtq"]
 length = 0.001
@@ -56,8 +56,8 @@ _data = {
 
 [node name="EnergyExplosion" type="Sprite2D"]
 z_index = 1
-material = ExtResource("1_iypnu")
-texture = ExtResource("1_yvi6d")
+material = ExtResource("1_qa4t8")
+texture = ExtResource("2_sueej")
 hframes = 8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

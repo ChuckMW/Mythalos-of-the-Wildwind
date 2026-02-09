@@ -1,40 +1,79 @@
-[gd_scene load_steps=10 format=4 uid="uid://caussts14k3by"]
+[gd_scene load_steps=17 format=4 uid="uid://cekxv8b22asgh"]
 
-[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_hvkdx"]
-[ext_resource type="AudioStream" uid="uid://bss1hbkoufxql" path="res://Levels/music/example_music_03.ogg" id="2_7ft4o"]
-[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="3_24856"]
-[ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="3_rnkx8"]
-[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="4_wfwjr"]
-[ext_resource type="PackedScene" uid="uid://b63km2avcjbgb" path="res://GeneralNodes/EnemyCounter/enemy_counter.tscn" id="5_2e8qq"]
-[ext_resource type="PackedScene" uid="uid://b7x3cvq6i0qvf" path="res://Enemies/Slime/slime.tscn" id="6_jxipa"]
-[ext_resource type="PackedScene" uid="uid://d0wf2qqncvj5t" path="res://GeneralNodes/ItemDropper/item_dropper.tscn" id="7_wt5pl"]
-[ext_resource type="Resource" uid="uid://dsahpb7gtws3g" path="res://Items/key_dungeon.tres" id="8_nq3e6"]
+[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_hy8cl"]
+[ext_resource type="AudioStream" uid="uid://bss1hbkoufxql" path="res://Levels/music/example_music_03.ogg" id="2_uv13k"]
+[ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="3_dnxno"]
+[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="4_q4aow"]
+[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="5_cnqe1"]
+[ext_resource type="PackedScene" uid="uid://b63km2avcjbgb" path="res://GeneralNodes/EnemyCounter/enemy_counter.tscn" id="6_jyt6t"]
+[ext_resource type="PackedScene" uid="uid://b7x3cvq6i0qvf" path="res://Enemies/Slime/slime.tscn" id="7_w76q0"]
+[ext_resource type="PackedScene" uid="uid://d0wf2qqncvj5t" path="res://GeneralNodes/ItemDropper/item_dropper.tscn" id="8_irms8"]
+[ext_resource type="Resource" uid="uid://dsahpb7gtws3g" path="res://Items/key_dungeon.tres" id="9_ir0nr"]
+[ext_resource type="PackedScene" uid="uid://bxnynmne8hsl2" path="res://Enemies/goblin/goblin.tscn" id="10_irms8"]
+[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="11_ir0nr"]
+[ext_resource type="Resource" uid="uid://csvi3x1wp3gy6" path="res://npc/00_npcs/npc_01.tres" id="12_fidv0"]
+[ext_resource type="PackedScene" uid="uid://dapdr3ojo2pha" path="res://npc/npc_behavior_wander.tscn" id="13_xwwj3"]
+[ext_resource type="PackedScene" uid="uid://b22o8rtjyby8c" path="res://Interactables/dialog/dialog_interaction.tscn" id="14_v63w0"]
+[ext_resource type="Script" uid="uid://7qrcj0xrfdwc" path="res://Interactables/dialog/scripts/dialog_text.gd" id="15_oad3e"]
+[ext_resource type="Resource" uid="uid://cdc3sykvmnn27" path="res://npc/00_npcs/00_hero.tres" id="16_0oy3d"]
 
 [node name="01" type="Node2D"]
-script = ExtResource("1_hvkdx")
-music = ExtResource("2_7ft4o")
+script = ExtResource("1_hy8cl")
+music = ExtResource("2_uv13k")
 
-[node name="Dungeon Tiles 01" parent="." instance=ExtResource("3_rnkx8")]
+[node name="Dungeon Tiles 01" parent="." instance=ExtResource("3_dnxno")]
 tile_map_data = PackedByteArray("AAAAAPv/AQAJAAAAAAAAAPz/AQAJAAEAAAAAAP3/AQAJAAIAAAAAAP7/AQADAAQAAAAAAP//AQAGAAMAAAAAAAAAAQAGAAQAAAAAAAEAAQACAAEAAAAAAAIAAQADAAEAAAAAAAMAAQAGAAAAAAAAAAQAAQAGAAEAAAAAAAUAAQADAAMAAAAAAAYAAQAJAAQAAAAAAAcAAQAJAAUAAAAAAAgAAQAJAAYAAAABAPv/AQAKAAAAAAABAPz/AQAKAAEAAAABAP3/AQAKAAIAAAABAP7/AQAKAAMAAAABAP//AQAHAAMAAAABAAAAAQAHAAQAAAABAAEAAQAAAAAAAAABAAIAAQABAAIAAAABAAMAAQAHAAAAAAABAAQAAQAHAAEAAAABAAUAAQAKAAMAAAABAAYAAQAKAAQAAAABAAcAAQAKAAUAAAABAAgAAQAKAAYAAAACAPv/AQALAAAAAAACAPz/AQALAAEAAAACAP3/AQALAAIAAAACAP7/AQALAAMAAAACAP//AQAIAAMAAAACAAAAAQAIAAQAAAACAAEAAQABAAQAAAACAAIAAQACAAAAAAACAAMAAQAIAAAAAAACAAQAAQAIAAEAAAACAAUAAQALAAMAAAACAAYAAQALAAQAAAACAAcAAQALAAUAAAACAAgAAQALAAYAAAADAPv/AQAMAAAAAAADAPz/AQAMAAEAAAADAP3/AQAMAAIAAAADAP7/AQABAAIAAAADAP//AQADAAAAAAADAAAAAQAAAAQAAAADAAEAAQADAAIAAAADAAIAAQACAAAAAAADAAMAAQADAAIAAAADAAQAAQACAAIAAAADAAUAAQABAAQAAAADAAYAAQAMAAQAAAADAAcAAQAMAAUAAAADAAgAAQAMAAYAAAAEAPv/AQAEAAUAAAAEAPz/AQAEAAYAAAAEAP3/AQAEAAcAAAAEAP7/AQABAAAAAAAEAP//AQAAAAEAAAAEAAAAAQAAAAIAAAAEAAEAAQACAAAAAAAEAAIAAQAAAAMAAAAEAAMAAQADAAEAAAAEAAQAAQABAAMAAAAEAAUAAQADAAEAAAAEAAYAAQAAAAUAAAAEAAcAAQAAAAYAAAAEAAgAAQAAAAcAAAAFAPv/AQAHAAUAAAAFAPz/AQAHAAYAAAAFAP3/AQAHAAcAAAAFAP7/AQAAAAEAAAAFAP//AQACAAEAAAAFAAAAAQABAAMAAAAFAAEAAQACAAIAAAAFAAIAAQADAAEAAAAFAAMAAQABAAEAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAEAAAAFAAYAAQADAAUAAAAFAAcAAQADAAYAAAAFAAgAAQADAAcAAAAGAPv/AQAMAAAAAAAGAPz/AQAMAAEAAAAGAP3/AQAMAAIAAAAGAP7/AQAAAAEAAAAGAP//AQACAAAAAAAGAAAAAQABAAAAAAAGAAEAAQADAAIAAAAGAAIAAQACAAEAAAAGAAMAAQABAAMAAAAGAAQAAQADAAIAAAAGAAUAAQACAAEAAAAGAAYAAQAMAAQAAAAGAAcAAQAMAAUAAAAGAAgAAQAMAAYAAAAHAPv/AQAMAAAAAAAHAPz/AQAMAAEAAAAHAP3/AQAMAAIAAAAHAP7/AQAAAAEAAAAHAP//AQABAAMAAAAHAAAAAQABAAIAAAAHAAEAAQAAAAEAAAAHAAIAAQABAAMAAAAHAAMAAQADAAAAAAAHAAQAAQADAAEAAAAHAAUAAQABAAQAAAAHAAYAAQAMAAQAAAAHAAcAAQAMAAUAAAAHAAgAAQAMAAYAAAAIAPv/AQAMAAAAAAAIAPz/AQAMAAEAAAAIAP3/AQAMAAIAAAAIAP7/AQABAAAAAAAIAP//AQABAAQAAAAIAAAAAQABAAIAAAAIAAEAAQABAAEAAAAIAAIAAQABAAQAAAAIAAMAAQAAAAEAAAAIAAQAAQABAAMAAAAIAAUAAQAAAAEAAAAIAAYAAQAMAAQAAAAIAAcAAQAMAAUAAAAIAAgAAQAMAAYAAAAJAPv/AQAMAAAAAAAJAPz/AQAMAAEAAAAJAP3/AQAMAAIAAAAJAP7/AQAAAAMAAAAJAP//AQABAAMAAAAJAAAAAQADAAIAAAAJAAEAAQADAAAAAAAJAAIAAQACAAEAAAAJAAMAAQAAAAQAAAAJAAQAAQABAAEAAAAJAAUAAQADAAEAAAAJAAYAAQAMAAQAAAAJAAcAAQAMAAUAAAAJAAgAAQAMAAYAAAAKAPv/AQAEAAUAAAAKAPz/AQAEAAYAAAAKAP3/AQAEAAcAAAAKAP7/AQABAAAAAAAKAP//AQAAAAAAAAAKAAAAAQABAAEAAAAKAAEAAQAAAAAAAAAKAAIAAQABAAEAAAAKAAMAAQADAAAAAAAKAAQAAQACAAIAAAAKAAUAAQACAAEAAAAKAAYAAQAAAAUAAAAKAAcAAQAAAAYAAAAKAAgAAQAAAAcAAAALAPv/AQAHAAUAAAALAPz/AQAHAAYAAAALAP3/AQAHAAcAAAALAP7/AQADAAIAAAALAP//AQAEAAAAAAALAAAAAQAEAAEAAAALAAEAAQAEAAIAAAALAAIAAQAEAAIAAAALAAMAAQAEAAMAAAALAAQAAQAEAAQAAAALAAUAAQABAAEAAAALAAYAAQADAAUAAAALAAcAAQADAAYAAAALAAgAAQADAAcAAAAMAPv/AQAMAAAAAAAMAPz/AQAMAAEAAAAMAP3/AQAMAAIAAAAMAP7/AQADAAAAAAAMAP//AQAFAAAAAAAMAAAAAQAFAAEAAAAMAAEAAQAFAAIAAAAMAAIAAQAFAAIAAAAMAAMAAQAFAAMAAAAMAAQAAQAFAAQAAAAMAAUAAQAAAAAAAAAMAAYAAQAMAAQAAAAMAAcAAQAMAAUAAAAMAAgAAQAMAAYAAAANAPv/AQANAAAAAAANAPz/AQANAAEAAAANAP3/AQANAAIAAAANAP7/AQANAAMAAAANAP//AQANAAQAAAANAAAAAQANAAUAAAANAAEAAQACAAMAAAANAAIAAQACAAQAAAANAAMAAQANAAEAAAANAAQAAQANAAIAAAANAAUAAQANAAMAAAANAAYAAQANAAQAAAANAAcAAQANAAUAAAANAAgAAQANAAYAAAAOAPv/AQAOAAAAAAAOAPz/AQAOAAEAAAAOAP3/AQAOAAIAAAAOAP7/AQAOAAMAAAAOAP//AQAOAAQAAAAOAAAAAQAOAAUAAAAOAAEAAQAOAAYAAAAOAAIAAQAOAAAAAAAOAAMAAQAOAAEAAAAOAAQAAQAOAAIAAAAOAAUAAQAOAAMAAAAOAAYAAQAOAAQAAAAOAAcAAQAOAAUAAAAOAAgAAQAOAAYAAAAPAPv/AQAPAAAAAAAPAPz/AQAPAAEAAAAPAP3/AQAPAAIAAAAPAP7/AQAPAAMAAAAPAP//AQAPAAQAAAAPAAAAAQAPAAUAAAAPAAEAAQAPAAYAAAAPAAIAAQAPAAAAAAAPAAMAAQAPAAEAAAAPAAQAAQAPAAIAAAAPAAUAAQAPAAMAAAAPAAYAAQAPAAQAAAAPAAcAAQAPAAUAAAAPAAgAAQAPAAYAAAA=")
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("3_24856")]
+[node name="PlayerSpawn" parent="." instance=ExtResource("4_q4aow")]
 position = Vector2(256, 173)
 
-[node name="LevelTransition" parent="." instance=ExtResource("4_wfwjr")]
+[node name="LevelTransition" parent="." instance=ExtResource("5_cnqe1")]
 position = Vector2(0, 64)
-level = "res://Levels/Dungeon01/02.tscn"
+level = "uid://cf6mujkmhdykn"
 target_transition_area = "LevelTransition2"
 
-[node name="EnemyCounter" parent="." instance=ExtResource("5_2e8qq")]
+[node name="EnemyCounter" parent="." instance=ExtResource("6_jyt6t")]
 
-[node name="Slime" parent="EnemyCounter" instance=ExtResource("6_jxipa")]
+[node name="Slime" parent="EnemyCounter" instance=ExtResource("7_w76q0")]
 position = Vector2(396, 180)
 
-[node name="Slime2" parent="EnemyCounter" instance=ExtResource("6_jxipa")]
+[node name="Slime2" parent="EnemyCounter" instance=ExtResource("7_w76q0")]
 position = Vector2(398, -44)
 
-[node name="ItemDropper" parent="." instance=ExtResource("7_wt5pl")]
+[node name="ItemDropper" parent="." instance=ExtResource("8_irms8")]
 position = Vector2(336, 59)
-item_data = ExtResource("8_nq3e6")
+item_data = ExtResource("9_ir0nr")
+
+[node name="Goblin" parent="." instance=ExtResource("10_irms8")]
+position = Vector2(148, -15)
+hp = 5
+xp_reward = 2
+
+[node name="NPC" parent="." instance=ExtResource("11_ir0nr")]
+position = Vector2(173, 132)
+npc_resource = ExtResource("12_fidv0")
+
+[node name="NpcBehaviorWander" parent="NPC" instance=ExtResource("13_xwwj3")]
+wander_range = 1
+
+[node name="DialogInteraction" parent="NPC" instance=ExtResource("14_v63w0")]
+
+[node name="DialogText" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("15_oad3e")
+text = "
+Hi, [b]Hero[/b] is that you?"
+npc_info = ExtResource("12_fidv0")
+
+[node name="DialogText2" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("15_oad3e")
+text = "
+[wave]Heck yeah it's me![/wave]"
+npc_info = ExtResource("16_0oy3d")
+
+[node name="DialogText3" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("15_oad3e")
+text = "Nice bro!
+Happy to have a hero!"
+npc_info = ExtResource("12_fidv0")
 
 [connection signal="enemies_defeated" from="EnemyCounter" to="ItemDropper" method="drop_item"]

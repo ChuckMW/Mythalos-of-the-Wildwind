@@ -11,10 +11,9 @@ config_version=5
 [application]
 
 config/name="Mythalos-of-the-Wildwind"
-run/main_scene="res://title_scene/title_scene.tscn"
+run/main_scene="uid://5t7fprdld7j"
 config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/show_image=false
-config/icon="res://aarpg-tutorial-icon.png"
 
 [autoload]
 

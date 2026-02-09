@@ -1,12 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://bxb6iayrmx1rw"]
+[gd_scene load_steps=13 format=3 uid="uid://dhvg8gkudexdj"]
 
-[ext_resource type="Material" uid="uid://b7nld0pj1g7cq" path="res://shaders and materials/light_material.tres" id="1_p8f2t"]
-[ext_resource type="Texture2D" uid="uid://dpdp2jjw18el2" path="res://Levels/Dungeon01/dark_wizard/sprites/energy-beam.png" id="1_vsfc6"]
-[ext_resource type="Script" uid="uid://ce3swbbiuss7m" path="res://Levels/Dungeon01/dark_wizard/script/beam_attack.gd" id="1_yf4li"]
-[ext_resource type="Script" uid="uid://dap1fmwxi0uix" path="res://Levels/Dungeon01/dark_wizard/script/energy_beam_sprite.gd" id="3_jcr66"]
-[ext_resource type="Texture2D" uid="uid://cob1616ang8i5" path="res://Levels/Dungeon01/dark_wizard/sprites/energy-beam-large.png" id="4_odtba"]
-[ext_resource type="AudioStream" uid="uid://by5dsao4harb2" path="res://Levels/Dungeon01/dark_wizard/audio/boss_beam.wav" id="5_25err"]
-[ext_resource type="PackedScene" uid="uid://cpvl4rru3x52v" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="5_xbgyq"]
+[ext_resource type="Script" uid="uid://b7cld52i3mbjl" path="res://Levels/Dungeon02/dark_wizard/script/beam_attack.gd" id="1_ee5fg"]
+[ext_resource type="Material" uid="uid://b7nld0pj1g7cq" path="res://shaders and materials/light_material.tres" id="2_r3576"]
+[ext_resource type="Texture2D" uid="uid://cm4xapijytp40" path="res://Levels/Dungeon02/dark_wizard/sprites/energy-beam.png" id="3_j18o6"]
+[ext_resource type="Script" uid="uid://doc3edyku631w" path="res://Levels/Dungeon02/dark_wizard/script/energy_beam_sprite.gd" id="4_mqexm"]
+[ext_resource type="Texture2D" uid="uid://c244bvrqu21io" path="res://Levels/Dungeon02/dark_wizard/sprites/energy-beam-large.png" id="5_t3rf0"]
+[ext_resource type="AudioStream" uid="uid://dxxly6anl0dsw" path="res://Levels/Dungeon02/dark_wizard/audio/boss_beam.wav" id="6_rgxie"]
+[ext_resource type="PackedScene" uid="uid://cpvl4rru3x52v" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="7_km1f3"]
 
 [sub_resource type="Animation" id="Animation_8qbmm"]
 length = 0.001
@@ -145,7 +145,7 @@ tracks/5/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("5_25err")
+"stream": ExtResource("6_rgxie")
 }],
 "times": PackedFloat32Array(2)
 }
@@ -201,27 +201,27 @@ _data = {
 size = Vector2(1024, 48)
 
 [node name="EnergyBeam" type="Node2D"]
-script = ExtResource("1_yf4li")
+script = ExtResource("1_ee5fg")
 
 [node name="EnergyIndicatorSprite2D" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.505882)
 z_index = 1
 texture_repeat = 2
-material = ExtResource("1_p8f2t")
-texture = ExtResource("1_vsfc6")
+material = ExtResource("2_r3576")
+texture = ExtResource("3_j18o6")
 region_enabled = true
 region_rect = Rect2(0, 0, 1024, 16)
-script = ExtResource("3_jcr66")
+script = ExtResource("4_mqexm")
 
 [node name="EnergyBeamSprite2D" type="Sprite2D" parent="."]
 visible = false
 z_index = 1
 texture_repeat = 2
-material = ExtResource("1_p8f2t")
-texture = ExtResource("4_odtba")
+material = ExtResource("2_r3576")
+texture = ExtResource("5_t3rf0")
 region_enabled = true
 region_rect = Rect2(0, 0, 1024, 96)
-script = ExtResource("3_jcr66")
+script = ExtResource("4_mqexm")
 speed = 400.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
@@ -232,7 +232,7 @@ libraries = {
 }
 autoplay = "default"
 
-[node name="HurtBox" parent="." instance=ExtResource("5_xbgyq")]
+[node name="HurtBox" parent="." instance=ExtResource("7_km1f3")]
 monitoring = false
 damage = 2
 

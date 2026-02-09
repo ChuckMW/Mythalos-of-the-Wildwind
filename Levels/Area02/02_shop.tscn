@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://clae4y50dph3q"]
+[gd_scene load_steps=15 format=4 uid="uid://bdl5qyp2e6ykn"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_e40pu"]
 [ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="2_1a4ip"]
@@ -77,8 +77,8 @@ position = Vector2(73, 75)
 
 [node name="LevelTransition" parent="." instance=ExtResource("6_3ksva")]
 position = Vector2(288, 240)
-level = "uid://dapl0rw2oa1tk"
-target_transition_area = "LevelTransition_Shop"
+level = "uid://dgmsl43adtq2b"
+target_transition_area = "LevelTransition3"
 center_player = true
 size = 1
 side = 3

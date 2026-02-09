@@ -1,26 +1,26 @@
-[gd_scene load_steps=45 format=4 uid="uid://c02cuoa6gsjdy"]
+[gd_scene load_steps=45 format=4 uid="uid://us4d667rylxt"]
 
-[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_s823n"]
-[ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="2_my8dt"]
-[ext_resource type="Texture2D" uid="uid://cnpolkv2ibqxu" path="res://Tile Maps/Sprites/dungeon.png" id="3_4nqfk"]
-[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="3_o0q0c"]
-[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="4_6uors"]
-[ext_resource type="PackedScene" uid="uid://d4nhxau2t5qvx" path="res://Props/torches/torch_dungeon.tscn" id="5_pvolj"]
-[ext_resource type="Script" uid="uid://j4py0ng56jx4" path="res://Levels/Dungeon01/dark_wizard/script/dark_wizard_boss.gd" id="6_44rxy"]
-[ext_resource type="PackedScene" uid="uid://de52jxqemilpu" path="res://GeneralNodes/PersistentDataHandler/persistent-data-handler.tscn" id="6_k4oeh"]
-[ext_resource type="Texture2D" uid="uid://bra05ahxi0gin" path="res://Levels/Dungeon01/dark_wizard/sprites/boss-cloak.png" id="6_q4y28"]
-[ext_resource type="PackedScene" uid="uid://bxb6iayrmx1rw" path="res://Levels/Dungeon01/dark_wizard/energy_beam.tscn" id="7_0qxml"]
-[ext_resource type="Texture2D" uid="uid://cxawdw6nbh356" path="res://Levels/Dungeon01/dark_wizard/sprites/boss-hand.png" id="7_1pesq"]
-[ext_resource type="PackedScene" uid="uid://cpvl4rru3x52v" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="8_jbksl"]
-[ext_resource type="PackedScene" uid="uid://c041sb462wu22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="9_fajar"]
-[ext_resource type="AudioStream" uid="uid://b5yd3deroq2i8" path="res://Levels/Dungeon01/dark_wizard/audio/boss_destroy.wav" id="12_vso8e"]
-[ext_resource type="PackedScene" uid="uid://d0wf2qqncvj5t" path="res://GeneralNodes/ItemDropper/item_dropper.tscn" id="15_wberl"]
-[ext_resource type="Resource" uid="uid://bc035w7hy8e2o" path="res://Items/magical_flute.tres" id="16_sf2tf"]
-[ext_resource type="PackedScene" uid="uid://b523kljtfiar7" path="res://quests/utility_nodes/quest_advance_trigger.tscn" id="17_ngji5"]
-[ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="18_4t3f6"]
+[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_sj1p7"]
+[ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="2_dnt6g"]
+[ext_resource type="Texture2D" uid="uid://cnpolkv2ibqxu" path="res://Tile Maps/Sprites/dungeon.png" id="3_mjj8i"]
+[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="4_h08gi"]
+[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="5_1s7ji"]
+[ext_resource type="PackedScene" uid="uid://d4nhxau2t5qvx" path="res://Props/torches/torch_dungeon.tscn" id="6_k4hr6"]
+[ext_resource type="Script" uid="uid://bsudrby8cq0qx" path="res://Levels/Dungeon02/dark_wizard/script/dark_wizard_boss.gd" id="7_o1vpc"]
+[ext_resource type="PackedScene" uid="uid://de52jxqemilpu" path="res://GeneralNodes/PersistentDataHandler/persistent-data-handler.tscn" id="8_t81md"]
+[ext_resource type="Texture2D" uid="uid://csmmnpe2vlc07" path="res://Levels/Dungeon02/dark_wizard/sprites/boss-cloak.png" id="9_smg01"]
+[ext_resource type="Texture2D" uid="uid://de8af3ivd8a0c" path="res://Levels/Dungeon02/dark_wizard/sprites/boss-hand.png" id="10_dnwv7"]
+[ext_resource type="PackedScene" uid="uid://cpvl4rru3x52v" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="11_48n4a"]
+[ext_resource type="PackedScene" uid="uid://c041sb462wu22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="12_ifinh"]
+[ext_resource type="AudioStream" uid="uid://y4pumanorht1" path="res://Levels/Dungeon02/dark_wizard/audio/boss_destroy.wav" id="13_1i0g1"]
+[ext_resource type="PackedScene" uid="uid://dhvg8gkudexdj" path="res://Levels/Dungeon02/dark_wizard/energy_beam.tscn" id="14_3vcyj"]
+[ext_resource type="PackedScene" uid="uid://d0wf2qqncvj5t" path="res://GeneralNodes/ItemDropper/item_dropper.tscn" id="15_vln1m"]
+[ext_resource type="Resource" uid="uid://bc035w7hy8e2o" path="res://Items/magical_flute.tres" id="16_lmp51"]
+[ext_resource type="PackedScene" uid="uid://b523kljtfiar7" path="res://quests/utility_nodes/quest_advance_trigger.tscn" id="17_a1her"]
+[ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="18_pt50x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8q12o"]
-texture = ExtResource("3_4nqfk")
+texture = ExtResource("3_mjj8i")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -687,7 +687,7 @@ tracks/6/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("12_vso8e")
+"stream": ExtResource("13_1i0g1")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -957,9 +957,9 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [node name="04" type="Node2D"]
-script = ExtResource("1_s823n")
+script = ExtResource("1_sj1p7")
 
-[node name="Dungeon Tiles 01" parent="." instance=ExtResource("2_my8dt")]
+[node name="Dungeon Tiles 01" parent="." instance=ExtResource("2_dnt6g")]
 tile_map_data = PackedByteArray("AAAAAAAAAQAJAAAAAAAAAAEAAQAJAAEAAAAAAAIAAQAJAAIAAAAAAAMAAQAJAAMAAAAAAAQAAQAJAAMAAAAAAAUAAQAJAAMAAAAAAAYAAQAJAAMAAAAAAAcAAQAJAAMAAAAAAAgAAQAJAAMAAAAAAAkAAQAJAAQAAAAAAAoAAQAJAAUAAAAAAAsAAQAJAAYAAAABAAAAAQAKAAAAAAABAAEAAQAKAAEAAAABAAIAAQAKAAIAAAABAAMAAQAKAAMAAAABAAQAAQAKAAMAAAABAAUAAQAKAAMAAAABAAYAAQAKAAMAAAABAAcAAQAKAAMAAAABAAgAAQAKAAMAAAABAAkAAQAKAAQAAAABAAoAAQAKAAUAAAABAAsAAQAKAAYAAAACAAAAAQALAAAAAAACAAEAAQALAAEAAAACAAIAAQALAAIAAAACAAMAAQALAAMAAAACAAQAAQALAAMAAAACAAUAAQALAAMAAAACAAYAAQALAAMAAAACAAcAAQALAAMAAAACAAgAAQALAAMAAAACAAkAAQALAAQAAAACAAoAAQALAAUAAAACAAsAAQALAAYAAAADAAAAAQAMAAAAAAADAAEAAQAMAAEAAAADAAIAAQAMAAIAAAADAAMAAQABAAIAAAADAAQAAQAAAAIAAAADAAUAAQAAAAIAAAADAAYAAQACAAAAAAADAAcAAQADAAAAAAADAAgAAQABAAQAAAADAAkAAQAMAAQAAAADAAoAAQAMAAUAAAADAAsAAQAMAAYAAAAEAAAAAQAEAAUAAAAEAAEAAQAEAAYAAAAEAAIAAQAEAAcAAAAEAAMAAQABAAAAAAAEAAQAAQABAAEAAAAEAAUAAQAAAAAAAAAEAAYAAQABAAAAAAAEAAcAAQAAAAEAAAAEAAgAAQADAAEAAAAEAAkAAQAAAAUAAAAEAAoAAQAAAAYAAAAEAAsAAQAAAAcAAAAFAAAAAQAHAAUAAAAFAAEAAQAHAAYAAAAFAAIAAQAHAAcAAAAFAAMAAQAAAAEAAAAFAAQAAQADAAAAAAAFAAUAAQADAAAAAAAFAAYAAQABAAAAAAAFAAcAAQADAAAAAAAFAAgAAQAAAAEAAAAFAAkAAQADAAUAAAAFAAoAAQADAAYAAAAFAAsAAQADAAcAAAAGAAAAAQAMAAAAAAAGAAEAAQAMAAEAAAAGAAIAAQAMAAIAAAAGAAMAAQAAAAEAAAAGAAQAAQABAAEAAAAGAAUAAQACAAIAAAAGAAYAAQAAAAAAAAAGAAcAAQACAAIAAAAGAAgAAQACAAEAAAAGAAkAAQAAAAUAAAAGAAoAAQAAAAYAAAAGAAsAAQAAAAcAAAAHAAAAAQAMAAAAAAAHAAEAAQAMAAEAAAAHAAIAAQAMAAIAAAAHAAMAAQAAAAEAAAAHAAQAAQADAAIAAAAHAAUAAQABAAIAAAAHAAYAAQADAAAAAAAHAAcAAQADAAAAAAAHAAgAAQABAAQAAAAHAAkAAQABAAUAAAAHAAoAAQABAAYAAAAHAAsAAQABAAcAAAAIAAAAAQAMAAAAAAAIAAEAAQAMAAEAAAAIAAIAAQAMAAIAAAAIAAMAAQABAAAAAAAIAAQAAQABAAAAAAAIAAUAAQADAAIAAAAIAAYAAQAAAAEAAAAIAAcAAQABAAIAAAAIAAgAAQAAAAEAAAAIAAkAAQACAAUAAAAIAAoAAQACAAYAAAAIAAsAAQACAAcAAAAJAAAAAQAMAAAAAAAJAAEAAQAMAAEAAAAJAAIAAQAMAAIAAAAJAAMAAQAAAAMAAAAJAAQAAQABAAAAAAAJAAUAAQADAAEAAAAJAAYAAQACAAAAAAAJAAcAAQAAAAIAAAAJAAgAAQADAAEAAAAJAAkAAQADAAUAAAAJAAoAAQADAAYAAAAJAAsAAQADAAcAAAAKAAAAAQAEAAUAAAAKAAEAAQAEAAYAAAAKAAIAAQAEAAcAAAAKAAMAAQABAAAAAAAKAAQAAQADAAAAAAAKAAUAAQADAAEAAAAKAAYAAQACAAAAAAAKAAcAAQADAAIAAAAKAAgAAQACAAEAAAAKAAkAAQAAAAUAAAAKAAoAAQAAAAYAAAAKAAsAAQAAAAcAAAALAAAAAQAHAAUAAAALAAEAAQAHAAYAAAALAAIAAQAHAAcAAAALAAMAAQADAAIAAAALAAQAAQADAAIAAAALAAUAAQADAAAAAAALAAYAAQADAAIAAAALAAcAAQABAAAAAAALAAgAAQACAAIAAAALAAkAAQADAAUAAAALAAoAAQADAAYAAAALAAsAAQADAAcAAAAMAAAAAQAMAAAAAAAMAAEAAQAMAAEAAAAMAAIAAQAMAAIAAAAMAAMAAQADAAAAAAAMAAQAAQADAAIAAAAMAAUAAQABAAAAAAAMAAYAAQADAAEAAAAMAAcAAQACAAAAAAAMAAgAAQADAAAAAAAMAAkAAQAMAAQAAAAMAAoAAQAMAAUAAAAMAAsAAQAMAAYAAAANAAAAAQANAAAAAAANAAEAAQANAAEAAAANAAIAAQANAAIAAAANAAMAAQANAAMAAAANAAQAAQANAAMAAAANAAUAAQANAAMAAAANAAYAAQANAAMAAAANAAcAAQANAAMAAAANAAgAAQANAAMAAAANAAkAAQANAAQAAAANAAoAAQANAAUAAAANAAsAAQANAAYAAAAOAAAAAQAOAAAAAAAOAAEAAQAOAAEAAAAOAAIAAQAOAAIAAAAOAAMAAQAOAAMAAAAOAAQAAQAOAAMAAAAOAAUAAQAOAAMAAAAOAAYAAQAOAAMAAAAOAAcAAQAOAAMAAAAOAAgAAQAOAAMAAAAOAAkAAQAOAAQAAAAOAAoAAQAOAAUAAAAOAAsAAQAOAAYAAAAPAAAAAQAPAAAAAAAPAAEAAQAPAAEAAAAPAAIAAQAPAAIAAAAPAAMAAQAPAAMAAAAPAAQAAQAPAAMAAAAPAAUAAQAPAAMAAAAPAAYAAQAPAAMAAAAPAAcAAQAPAAMAAAAPAAgAAQAPAAMAAAAPAAkAAQAPAAQAAAAPAAoAAQAPAAUAAAAPAAsAAQAPAAYAAAA=")
 
 [node name="DoorBlock" type="TileMapLayer" parent="."]
@@ -968,25 +968,25 @@ tile_map_data = PackedByteArray("AAAGAAkAAQAMAAQAAAAGAAoAAQAMAAUAAAAGAAsAAQAMAAY
 tile_set = SubResource("TileSet_wmtgh")
 rendering_quadrant_size = 32
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("3_o0q0c")]
+[node name="PlayerSpawn" parent="." instance=ExtResource("4_h08gi")]
 position = Vector2(256, 267)
 
-[node name="LevelTransition" parent="." instance=ExtResource("4_6uors")]
+[node name="LevelTransition" parent="." instance=ExtResource("5_1s7ji")]
 position = Vector2(256, 304)
 level = "res://Levels/Dungeon01/02.tscn"
 target_transition_area = "LevelTransition3"
 side = 3
 
-[node name="TorchDungeon" parent="." instance=ExtResource("5_pvolj")]
+[node name="TorchDungeon" parent="." instance=ExtResource("6_k4hr6")]
 position = Vector2(112, 102)
 
-[node name="TorchDungeon2" parent="." instance=ExtResource("5_pvolj")]
+[node name="TorchDungeon2" parent="." instance=ExtResource("6_k4hr6")]
 position = Vector2(402, 102)
 
-[node name="TorchDungeon3" parent="." instance=ExtResource("5_pvolj")]
+[node name="TorchDungeon3" parent="." instance=ExtResource("6_k4hr6")]
 position = Vector2(402, 280)
 
-[node name="TorchDungeon4" parent="." instance=ExtResource("5_pvolj")]
+[node name="TorchDungeon4" parent="." instance=ExtResource("6_k4hr6")]
 position = Vector2(112, 280)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
@@ -996,10 +996,10 @@ blend_mode = 2
 
 [node name="DarkWizardBoss" type="Node2D" parent="."]
 y_sort_enabled = true
-script = ExtResource("6_44rxy")
+script = ExtResource("7_o1vpc")
 max_hp = 1
 
-[node name="PersistentDataHandler" parent="DarkWizardBoss" instance=ExtResource("6_k4oeh")]
+[node name="PersistentDataHandler" parent="DarkWizardBoss" instance=ExtResource("8_t81md")]
 
 [node name="BossNode" type="Node2D" parent="DarkWizardBoss"]
 position = Vector2(257, 191)
@@ -1010,23 +1010,23 @@ texture = SubResource("GradientTexture2D_m3dee")
 [node name="CloakSprite" type="Sprite2D" parent="DarkWizardBoss/BossNode"]
 modulate = Color(2, 1.25, 1.5, 1)
 position = Vector2(0, -34)
-texture = ExtResource("6_q4y28")
+texture = ExtResource("9_smg01")
 hframes = 9
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DarkWizardBoss/BossNode/CloakSprite"]
 libraries = {
-"": SubResource("AnimationLibrary_ij6gb")
+&"": SubResource("AnimationLibrary_ij6gb")
 }
 autoplay = "down"
 
 [node name="Hand01" type="Sprite2D" parent="DarkWizardBoss/BossNode/CloakSprite"]
 position = Vector2(20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 hframes = 16
 
 [node name="Hand02" type="Sprite2D" parent="DarkWizardBoss/BossNode/CloakSprite"]
 position = Vector2(-20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 flip_h = true
 hframes = 16
 
@@ -1034,14 +1034,14 @@ hframes = 16
 visible = false
 show_behind_parent = true
 position = Vector2(20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 hframes = 16
 
 [node name="Hand02_UP" type="Sprite2D" parent="DarkWizardBoss/BossNode/CloakSprite"]
 visible = false
 show_behind_parent = true
 position = Vector2(-20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 flip_h = true
 hframes = 16
 
@@ -1049,14 +1049,14 @@ hframes = 16
 visible = false
 show_behind_parent = true
 position = Vector2(20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 offset = Vector2(-12, -4)
 hframes = 16
 
 [node name="Hand02_SIDE" type="Sprite2D" parent="DarkWizardBoss/BossNode/CloakSprite"]
 visible = false
 position = Vector2(-20, 4)
-texture = ExtResource("7_1pesq")
+texture = ExtResource("10_dnwv7")
 offset = Vector2(20, 4)
 hframes = 16
 
@@ -1064,14 +1064,14 @@ hframes = 16
 energy = 0.75
 texture = SubResource("GradientTexture2D_8mhc1")
 
-[node name="HurtBox" parent="DarkWizardBoss/BossNode" instance=ExtResource("8_jbksl")]
+[node name="HurtBox" parent="DarkWizardBoss/BossNode" instance=ExtResource("11_48n4a")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DarkWizardBoss/BossNode/HurtBox"]
 position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_cfewa")
 debug_color = Color(0.7, 0, 0, 0)
 
-[node name="HitBox" parent="DarkWizardBoss/BossNode" instance=ExtResource("9_fajar")]
+[node name="HitBox" parent="DarkWizardBoss/BossNode" instance=ExtResource("12_ifinh")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DarkWizardBoss/BossNode/HitBox"]
 position = Vector2(0, -23)
@@ -1084,36 +1084,36 @@ bus = &"SFX"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DarkWizardBoss/BossNode"]
 libraries = {
-"": SubResource("AnimationLibrary_ar58h")
+&"": SubResource("AnimationLibrary_ar58h")
 }
 autoplay = "idle"
 
 [node name="AnimationPlayer_Damaged" type="AnimationPlayer" parent="DarkWizardBoss/BossNode"]
 libraries = {
-"": SubResource("AnimationLibrary_6s46g")
+&"": SubResource("AnimationLibrary_6s46g")
 }
 autoplay = "default"
 
 [node name="BeamAttacks" type="Node2D" parent="DarkWizardBoss"]
 
-[node name="EB_H1" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_H1" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(257, 116)
 
-[node name="EB_H2" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_H2" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(257, 191)
 
-[node name="EB_H3" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_H3" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(257, 262)
 
-[node name="EB_V1" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_V1" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(157, 191)
 rotation = 1.5708
 
-[node name="EB_V2" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_V2" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(257, 191)
 rotation = 1.5708
 
-[node name="EB_V3" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("7_0qxml")]
+[node name="EB_V3" parent="DarkWizardBoss/BeamAttacks" instance=ExtResource("14_3vcyj")]
 position = Vector2(357, 191)
 rotation = 1.5708
 
@@ -1135,14 +1135,14 @@ texture = SubResource("GradientTexture2D_si5al")
 position = Vector2(115, 192)
 texture = SubResource("GradientTexture2D_si5al")
 
-[node name="ItemDropper" parent="DarkWizardBoss" instance=ExtResource("15_wberl")]
+[node name="ItemDropper" parent="DarkWizardBoss" instance=ExtResource("15_vln1m")]
 position = Vector2(314, 192)
-item_data = ExtResource("16_sf2tf")
+item_data = ExtResource("16_lmp51")
 
-[node name="QuestAdvanceTrigger" parent="DarkWizardBoss/ItemDropper" instance=ExtResource("17_ngji5")]
+[node name="QuestAdvanceTrigger" parent="DarkWizardBoss/ItemDropper" instance=ExtResource("17_a1her")]
 position = Vector2(-314, -192)
 signal_name = "drop_collected"
-linked_quest = ExtResource("18_4t3f6")
+linked_quest = ExtResource("18_pt50x")
 quest_step = 2
 settings_summary = "UPDATE QUEST:
 Quest: Recover Lost Magical Flute

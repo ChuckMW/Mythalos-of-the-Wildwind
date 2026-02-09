@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bra05ahxi0gin"
-path="res://.godot/imported/boss-cloak.png-ed28d13dfd382be6d09aa6981ea35244.ctex"
+uid="uid://b7cdleyqhk7r1"
+path="res://.godot/imported/energy-explosion.png-5198c7dedbf057317e92f56154b38409.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Levels/Dungeon01/dark_wizard/sprites/boss-cloak.png"
-dest_files=["res://.godot/imported/boss-cloak.png-ed28d13dfd382be6d09aa6981ea35244.ctex"]
+source_file="res://Levels/Dungeon02/dark_wizard/sprites/energy-explosion.png"
+dest_files=["res://.godot/imported/energy-explosion.png-5198c7dedbf057317e92f56154b38409.ctex"]
 
 [params]
 
