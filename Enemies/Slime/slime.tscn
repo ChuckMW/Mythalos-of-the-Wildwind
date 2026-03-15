@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://b7x3cvq6i0qvf"]
+[gd_scene load_steps=43 format=3 uid="uid://b7x3cvq6i0qvf"]
 
 [ext_resource type="Script" uid="uid://bm01dty876pk3" path="res://Enemies/Scripts/enemy.gd" id="1_daaqd"]
 [ext_resource type="Texture2D" uid="uid://dxda6pdclrpa" path="res://Player/Sprites/Shadow.png" id="1_mx3qt"]
@@ -16,6 +16,8 @@
 [ext_resource type="Resource" uid="uid://cixpflhl0cjvo" path="res://Items/gem.tres" id="13_r5tfj"]
 [ext_resource type="Script" uid="uid://dyht4twncfbe" path="res://Enemies/Scripts/drop_data.gd" id="14_38yak"]
 [ext_resource type="Resource" uid="uid://prvahwyi1iha" path="res://Items/apple.tres" id="15_sn5fp"]
+[ext_resource type="Script" uid="uid://bwq22ry1guuwt" path="res://Items/item_effects/item_effect.gd" id="16_67htc"]
+[ext_resource type="Script" uid="uid://cxf4k8npd3ij6" path="res://Items/scripts/ability_item_data.gd" id="17_5lnrd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mc85u"]
 radius = 13.0
@@ -723,6 +725,25 @@ script = ExtResource("14_38yak")
 item = ExtResource("15_sn5fp")
 probability = 33.0
 
+[sub_resource type="Resource" id="Resource_mevii"]
+script = ExtResource("17_5lnrd")
+type = 3
+metadata/_custom_type_script = "uid://cxf4k8npd3ij6"
+
+[sub_resource type="Resource" id="Resource_qqw3w"]
+script = ExtResource("14_38yak")
+item = SubResource("Resource_mevii")
+probability = 33.0
+metadata/_custom_type_script = "uid://dyht4twncfbe"
+
+[sub_resource type="Resource" id="Resource_3ktsd"]
+script = ExtResource("14_38yak")
+item = ExtResource("13_r5tfj")
+probability = 10.0
+min_amount = 10
+max_amount = 10
+metadata/_custom_type_script = "uid://dyht4twncfbe"
+
 [sub_resource type="Animation" id="Animation_vruw5"]
 length = 0.001
 tracks/0/type = "value"
@@ -787,7 +808,6 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_daaqd")
-persistent_id = "Slime"
 xp_reward = 10
 
 [node name="HurtBox" parent="." instance=ExtResource("2_abt64")]
@@ -845,7 +865,7 @@ next_state = NodePath("../Idle")
 [node name="Destroy" type="Node" parent="EnemyStateMachine"]
 script = ExtResource("12_hctqh")
 decelerate_speed = 5.0
-drops = Array[ExtResource("14_38yak")]([SubResource("Resource_qq6r0"), SubResource("Resource_g8f5j")])
+drops = Array[ExtResource("14_38yak")]([SubResource("Resource_qq6r0"), SubResource("Resource_g8f5j"), SubResource("Resource_qqw3w"), SubResource("Resource_3ktsd")])
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 max_polyphony = 4
