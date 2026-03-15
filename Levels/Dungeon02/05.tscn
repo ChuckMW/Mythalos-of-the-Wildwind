@@ -92,7 +92,7 @@ text = "You can count on it!"
 npc_info = ExtResource("7_inq4f")
 
 [node name="QuestAdvanceTrigger" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" instance=ExtResource("16_1sd6s")]
-position = Vector2(86, 398)
+position = Vector2(191, 80)
 signal_name = "selected"
 linked_quest = ExtResource("11_r8dy0")
 settings_summary = "UPDATE QUEST:
@@ -208,6 +208,8 @@ persistent_location = Vector2(191, 114)
 
 [node name="LevelTransition" parent="." instance=ExtResource("5_hw60e")]
 position = Vector2(256, 221)
+level = "uid://cwicsffurkki0"
+target_transition_area = "LevelTransition3"
 side = 3
 
 [node name="BarredDoor" parent="." instance=ExtResource("10_43vi1")]
