@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://dt4qeedpxl3dj"]
+[gd_scene load_steps=24 format=4 uid="uid://dt4qeedpxl3dj"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_e5t1d"]
 [ext_resource type="AudioStream" uid="uid://bss1hbkoufxql" path="res://Levels/music/example_music_03.ogg" id="2_fx6vn"]
@@ -7,22 +7,194 @@
 [ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="4_v5o4d"]
 [ext_resource type="Resource" uid="uid://d3oew63xq88d4" path="res://Items/a_ninja_suit.tres" id="5_50obp"]
 [ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="5_hw60e"]
+[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="6_80rak"]
+[ext_resource type="Resource" uid="uid://bqfxxks18ou8u" path="res://npc/00_npcs/npc_02.tres" id="7_inq4f"]
+[ext_resource type="PackedScene" uid="uid://dpenv0euqqlkg" path="res://npc/npc_behavior_patrol.tscn" id="8_a6cga"]
+[ext_resource type="PackedScene" uid="uid://dyhn3j7qk4dqw" path="res://npc/patrol_location.tscn" id="9_07e4m"]
 [ext_resource type="PackedScene" uid="uid://da4qq8gb0idce" path="res://Interactables/dungeon/barred_door.tscn" id="10_43vi1"]
+[ext_resource type="PackedScene" uid="uid://ch2oxh3rsa2fr" path="res://Interactables/dungeon/pressure_plate.tscn" id="10_50obp"]
+[ext_resource type="PackedScene" uid="uid://cwby8egx8vwx2" path="res://quests/utility_nodes/quest_activated_switch.tscn" id="10_yg3a3"]
 [ext_resource type="PackedScene" uid="uid://b4jqibhvnwmda" path="res://Interactables/dungeon/pushable_statue.tscn" id="11_6kvyq"]
+[ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="11_r8dy0"]
+[ext_resource type="PackedScene" uid="uid://b22o8rtjyby8c" path="res://Interactables/dialog/dialog_interaction.tscn" id="12_y2pwh"]
+[ext_resource type="Script" uid="uid://7qrcj0xrfdwc" path="res://Interactables/dialog/scripts/dialog_text.gd" id="13_2t2vi"]
+[ext_resource type="Script" uid="uid://bhoxv42n8rdsq" path="res://Interactables/dialog/scripts/dialog_choice.gd" id="14_0gx2n"]
+[ext_resource type="Script" uid="uid://c80ln4eok2stu" path="res://Interactables/dialog/scripts/dialog_branch.gd" id="15_71qif"]
+[ext_resource type="PackedScene" uid="uid://b523kljtfiar7" path="res://quests/utility_nodes/quest_advance_trigger.tscn" id="16_1sd6s"]
+[ext_resource type="Script" uid="uid://cj17f33sisctc" path="res://quests/utility_nodes/quest_activated_switch.gd" id="17_v6o38"]
+
+[sub_resource type="GDScript" id="GDScript_336u6"]
+script/source = "extends Node
+
+@onready var quest_advance_trigger: QuestAdvanceTrigger = $\"..\"
+
+
+func _ready() -> void:
+	quest_advance_trigger.advanced.connect( quest_complete )
+
+
+func quest_complete() -> void:
+	PlayerManager.INVENTORY_DATA.use_item( load(\"res://Items/magical_flute.tres\") )
+	pass
+"
 
 [node name="01" type="Node2D"]
 script = ExtResource("1_e5t1d")
 music = ExtResource("2_fx6vn")
 
+[node name="NPC_NERO" parent="." instance=ExtResource("6_80rak")]
+position = Vector2(189, 85)
+npc_resource = ExtResource("7_inq4f")
+
+[node name="NpcBehaviorPatrol" parent="NPC_NERO" instance=ExtResource("8_a6cga")]
+
+[node name="PatrolLocation" parent="NPC_NERO/NpcBehaviorPatrol" instance=ExtResource("9_07e4m")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(114.00001, -8)
+
+[node name="PatrolLocation2" parent="NPC_NERO/NpcBehaviorPatrol" instance=ExtResource("9_07e4m")]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(177, 71)
+
+[node name="PatrolLocation3" parent="NPC_NERO/NpcBehaviorPatrol" instance=ExtResource("9_07e4m")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-48, 48)
+wait_time = 3.0
+
+[node name="PatrolLocation4" parent="NPC_NERO/NpcBehaviorPatrol" instance=ExtResource("9_07e4m")]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(-12, 13)
+
+[node name="QuestActivatedSwitch" parent="NPC_NERO" instance=ExtResource("10_yg3a3")]
+remove_when_activated = true
+react_to_global_signal = true
+linked_quest = ExtResource("11_r8dy0")
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Checking if player has quest"
+
+[node name="DialogInteraction" parent="NPC_NERO/QuestActivatedSwitch" instance=ExtResource("12_y2pwh")]
+
+[node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction"]
+script = ExtResource("13_2t2vi")
+text = "Yo! Hero! Will you help retreive my
+magical flute from the dark dungeon?
+Please, pretty please?"
+npc_info = ExtResource("7_inq4f")
+
+[node name="DialogChoice" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction"]
+script = ExtResource("14_0gx2n")
+npc_info = ExtResource("7_inq4f")
+
+[node name="DialogBranch" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice"]
+script = ExtResource("15_71qif")
+text = "You can count on it!"
+npc_info = ExtResource("7_inq4f")
+
+[node name="QuestAdvanceTrigger" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" instance=ExtResource("16_1sd6s")]
+position = Vector2(86, 398)
+signal_name = "selected"
+linked_quest = ExtResource("11_r8dy0")
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Step: 0 - N/A
+Complete: false"
+
+[node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch"]
+script = ExtResource("13_2t2vi")
+text = "Thank you dear hero! You are a true specimen!"
+npc_info = ExtResource("7_inq4f")
+
+[node name="DialogText2" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch"]
+script = ExtResource("13_2t2vi")
+text = "Oh, and be careful of the evil wizard who lurks in the dungeon!"
+npc_info = ExtResource("7_inq4f")
+
+[node name="DialogBranch2" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice"]
+script = ExtResource("15_71qif")
+text = "NO! You're crazy bananas!"
+npc_info = ExtResource("7_inq4f")
+
+[node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch2"]
+script = ExtResource("13_2t2vi")
+text = "Geez! Some lousy hero you are...."
+npc_info = ExtResource("7_inq4f")
+
+[node name="QuestActivatedSwitch3" type="Node2D" parent="NPC_NERO"]
+script = ExtResource("17_v6o38")
+check_type = 3
+remove_when_activated = true
+react_to_global_signal = true
+linked_quest = ExtResource("11_r8dy0")
+quest_complete = true
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Checking if quest is complete"
+
+[node name="QuestActivatedSwitch2" parent="NPC_NERO/QuestActivatedSwitch3" instance=ExtResource("10_yg3a3")]
+position = Vector2(0, -18)
+react_to_global_signal = true
+linked_quest = ExtResource("11_r8dy0")
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Checking if player has quest"
+
+[node name="QuestActivatedSwitch2" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2" instance=ExtResource("10_yg3a3")]
+check_type = 2
+remove_when_activated = true
+react_to_global_signal = true
+linked_quest = ExtResource("11_r8dy0")
+quest_step = 3
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Check if player is on step: return magical flute to nero"
+
+[node name="DialogInteraction" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2" instance=ExtResource("12_y2pwh")]
+
+[node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction"]
+script = ExtResource("13_2t2vi")
+text = "Thank you Hero! I lost my flute in the cave to the north."
+npc_info = ExtResource("7_inq4f")
+
+[node name="QuestActivatedSwitch" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2" instance=ExtResource("10_yg3a3")]
+check_type = 2
+react_to_global_signal = true
+linked_quest = ExtResource("11_r8dy0")
+quest_step = 3
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Check if player is on step: return magical flute to nero"
+
+[node name="DialogInteraction2" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch" instance=ExtResource("12_y2pwh")]
+
+[node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch/DialogInteraction2"]
+script = ExtResource("13_2t2vi")
+text = "Wow you found my flute!
+It's not much, but here's a reward!"
+npc_info = ExtResource("7_inq4f")
+
+[node name="QuestAdvanceTrigger" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch/DialogInteraction2" instance=ExtResource("16_1sd6s")]
+signal_name = "finished"
+linked_quest = ExtResource("11_r8dy0")
+quest_step = 3
+quest_complete = true
+settings_summary = "UPDATE QUEST:
+Quest: Recover Lost Magical Flute
+Step: 3 - return magical flute to nero
+Complete: true"
+
+[node name="Node" type="Node" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch/DialogInteraction2/QuestAdvanceTrigger"]
+script = SubResource("GDScript_336u6")
+
 [node name="Dungeon Tiles 01" parent="." instance=ExtResource("3_m1w5y")]
 tile_map_data = PackedByteArray("AAAAAP//AQAJAAAAAAAAAAAAAQAJAAEAAAAAAAEAAQAJAAIAAAAAAAIAAQAJAAMAAAAAAAMAAQAJAAMAAAAAAAQAAQAJAAMAAAAAAAUAAQAJAAMAAAAAAAYAAQAJAAQAAAAAAAcAAQAJAAUAAAAAAAgAAQAJAAYAAAABAP//AQAKAAAAAAABAAAAAQAKAAEAAAABAAEAAQAKAAIAAAABAAIAAQAKAAMAAAABAAMAAQAKAAMAAAABAAQAAQAKAAMAAAABAAUAAQAKAAMAAAABAAYAAQAKAAQAAAABAAcAAQAKAAUAAAABAAgAAQAKAAYAAAACAP//AQALAAAAAAACAAAAAQALAAEAAAACAAEAAQALAAIAAAACAAIAAQALAAMAAAACAAMAAQALAAMAAAACAAQAAQALAAMAAAACAAUAAQALAAMAAAACAAYAAQALAAQAAAACAAcAAQALAAUAAAACAAgAAQALAAYAAAADAP//AQAMAAAAAAADAAAAAQAMAAEAAAADAAEAAQAMAAIAAAADAAIAAQABAAIAAAADAAMAAQADAAAAAAADAAQAAQACAAIAAAADAAUAAQABAAQAAAADAAYAAQAMAAQAAAADAAcAAQAMAAUAAAADAAgAAQAMAAYAAAAEAP//AQAEAAUAAAAEAAAAAQAEAAYAAAAEAAEAAQAEAAcAAAAEAAMAAQAAAAEAAAAEAAQAAQABAAMAAAAEAAUAAQADAAEAAAAEAAYAAQAAAAUAAAAEAAcAAQAAAAYAAAAEAAgAAQAAAAcAAAAFAP//AQAHAAUAAAAFAAAAAQAHAAYAAAAFAAEAAQAHAAcAAAAFAAIAAQAAAAEAAAAFAAMAAQACAAEAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAEAAAAFAAYAAQADAAUAAAAFAAcAAQADAAYAAAAFAAgAAQADAAcAAAAGAP//AQAEAAUAAAAGAAAAAQAEAAYAAAAGAAEAAQAEAAcAAAAGAAIAAQAAAAEAAAAGAAMAAQACAAAAAAAGAAQAAQADAAIAAAAGAAUAAQACAAEAAAAGAAYAAQAAAAUAAAAGAAcAAQAAAAYAAAAGAAgAAQAAAAcAAAAHAP//AQAFAAUAAAAHAAAAAQAFAAYAAAAHAAEAAQAFAAcAAAAHAAIAAQAAAAEAAAAHAAMAAQABAAMAAAAHAAQAAQADAAEAAAAHAAUAAQABAAQAAAAHAAYAAQABAAUAAAAHAAcAAQABAAYAAAAHAAgAAQABAAcAAAAIAP//AQAGAAUAAAAIAAAAAQAGAAYAAAAIAAEAAQAGAAcAAAAIAAIAAQABAAAAAAAIAAMAAQABAAQAAAAIAAQAAQABAAMAAAAIAAUAAQAAAAEAAAAIAAYAAQACAAUAAAAIAAcAAQACAAYAAAAIAAgAAQACAAcAAAAJAP//AQAHAAUAAAAJAAAAAQAHAAYAAAAJAAEAAQAHAAcAAAAJAAIAAQADAAIAAAAJAAMAAQABAAMAAAAJAAQAAQABAAEAAAAJAAUAAQADAAEAAAAJAAYAAQADAAUAAAAJAAcAAQADAAYAAAAJAAgAAQADAAcAAAAKAP//AQAEAAUAAAAKAAAAAQAEAAYAAAAKAAEAAQAEAAcAAAAKAAIAAQABAAAAAAAKAAMAAQAAAAAAAAAKAAQAAQACAAIAAAAKAAUAAQACAAEAAAAKAAYAAQAAAAUAAAAKAAcAAQAAAAYAAAAKAAgAAQAAAAcAAAALAP//AQAHAAUAAAALAAAAAQAHAAYAAAALAAEAAQAHAAcAAAALAAIAAQADAAIAAAALAAMAAQACAAAAAAALAAQAAQABAAEAAAALAAUAAQABAAEAAAALAAYAAQADAAUAAAALAAcAAQADAAYAAAALAAgAAQADAAcAAAAMAP//AQAMAAAAAAAMAAAAAQAMAAEAAAAMAAEAAQAMAAIAAAAMAAIAAQADAAAAAAAMAAMAAQABAAMAAAAMAAQAAQADAAEAAAAMAAUAAQAAAAAAAAAMAAYAAQAMAAQAAAAMAAcAAQAMAAUAAAAMAAgAAQAMAAYAAAANAP//AQANAAAAAAANAAAAAQANAAEAAAANAAEAAQANAAIAAAANAAIAAQANAAMAAAANAAMAAQANAAMAAAANAAQAAQANAAMAAAANAAUAAQANAAMAAAANAAYAAQANAAQAAAANAAcAAQANAAUAAAANAAgAAQANAAYAAAAOAP//AQAOAAAAAAAOAAAAAQAOAAEAAAAOAAEAAQAOAAIAAAAOAAIAAQAOAAMAAAAOAAMAAQAOAAMAAAAOAAQAAQAOAAMAAAAOAAUAAQAOAAMAAAAOAAYAAQAOAAQAAAAOAAcAAQAOAAUAAAAOAAgAAQAOAAYAAAAPAP//AQAPAAAAAAAPAAAAAQAPAAEAAAAPAAEAAQAPAAIAAAAPAAIAAQAPAAMAAAAPAAMAAQAPAAMAAAAPAAQAAQAPAAMAAAAPAAUAAQAPAAMAAAAPAAYAAQAPAAQAAAAPAAcAAQAPAAUAAAAPAAgAAQAPAAYAAAAEAAIAAQABAAAAAAA=")
 
 [node name="Treasure-chest" parent="Dungeon Tiles 01" instance=ExtResource("4_fusqb")]
-position = Vector2(128, 74)
+position = Vector2(128, 75)
 item_data = ExtResource("5_50obp")
 
 [node name="PlayerSpawn" parent="." instance=ExtResource("4_v5o4d")]
-position = Vector2(256, 173)
+position = Vector2(309, 129)
 
 [node name="LevelTransition2" parent="." instance=ExtResource("5_hw60e")]
 position = Vector2(256, 48)
@@ -30,7 +202,7 @@ level = "uid://d1ygu3eu3n4gl"
 side = 2
 
 [node name="PushableStatue" parent="." instance=ExtResource("11_6kvyq")]
-position = Vector2(397, 85)
+position = Vector2(365, 113)
 persistent = true
 persistent_location = Vector2(191, 114)
 
@@ -41,3 +213,9 @@ side = 3
 [node name="BarredDoor" parent="." instance=ExtResource("10_43vi1")]
 position = Vector2(288, 201)
 rotation = -3.1415927
+
+[node name="PressurePlate" parent="." instance=ExtResource("10_50obp")]
+position = Vector2(141, 133)
+
+[connection signal="activated" from="PressurePlate" to="BarredDoor" method="open_door"]
+[connection signal="deactivated" from="PressurePlate" to="BarredDoor" method="close_door"]

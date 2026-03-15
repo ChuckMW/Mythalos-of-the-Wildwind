@@ -18,3 +18,11 @@ func open_door() -> void:
 func close_door() -> void:
 	animation_player.play( "close_door" )
 	pass
+
+
+func _on_pressure_plate_activated() -> void:
+	pass # Replace with function body.
+
+
+func _on_pressure_plate_deactivated() -> void:
+	pass # Replace with function body.

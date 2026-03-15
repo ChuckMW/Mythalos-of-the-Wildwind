@@ -55,7 +55,7 @@ level = "uid://cf6mujkmhdykn"
 side = 2
 
 [node name="PressurePlate" parent="." instance=ExtResource("9_5qspd")]
-position = Vector2(192, 112)
+position = Vector2(141, 133)
 
 [node name="BarredDoor" parent="." instance=ExtResource("10_kyw00")]
 position = Vector2(224, 55)
