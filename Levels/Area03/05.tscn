@@ -26,6 +26,8 @@ position = Vector2(267, 245)
 
 [node name="LevelTransition" parent="." instance=ExtResource("6_2qdjg")]
 position = Vector2(0, 176)
+level = "uid://wcg6pn0c8f2x"
+target_transition_area = "LevelTransition2"
 size = 3
 
 [node name="LevelTransition3" parent="." instance=ExtResource("6_2qdjg")]

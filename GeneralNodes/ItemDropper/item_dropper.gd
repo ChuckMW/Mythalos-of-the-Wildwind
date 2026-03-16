@@ -58,3 +58,7 @@ func _update_texture() -> void:
 	if Engine.is_editor_hint() == true:
 		if item_data and sprite:
 			sprite.texture = item_data.texture
+
+
+func _on_slime_enemy_destroyed(hurt_box: HurtBox) -> void:
+	pass # Replace with function body.

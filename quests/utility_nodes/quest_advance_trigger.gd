@@ -34,3 +34,7 @@ func advance_quest() -> void:
 	
 	QuestManager.update_quest( _title, _step, quest_complete )
 	pass
+
+
+func _on_enemy_counter_enemies_defeated() -> void:
+	pass # Replace with function body.

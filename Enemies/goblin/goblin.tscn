@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://bxnynmne8hsl2"]
+[gd_scene load_steps=47 format=3 uid="uid://bxnynmne8hsl2"]
 
 [ext_resource type="Script" uid="uid://bm01dty876pk3" path="res://Enemies/Scripts/enemy.gd" id="1_3l85o"]
 [ext_resource type="PackedScene" uid="uid://cpvl4rru3x52v" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_vb6ko"]
@@ -15,8 +15,10 @@
 [ext_resource type="Resource" uid="uid://cixpflhl0cjvo" path="res://Items/gem.tres" id="13_gq3d7"]
 [ext_resource type="Script" uid="uid://dyht4twncfbe" path="res://Enemies/Scripts/drop_data.gd" id="14_jdd1u"]
 [ext_resource type="Resource" uid="uid://prvahwyi1iha" path="res://Items/apple.tres" id="15_bpneo"]
+[ext_resource type="Resource" uid="uid://bdcndrurok2ci" path="res://Items/arrow.tres" id="16_6qarh"]
 [ext_resource type="Texture2D" uid="uid://vs661oue3c1g" path="res://Enemies/Slime/DestroySmoke.png" id="16_qmi8b"]
 [ext_resource type="Script" uid="uid://c3achloxgf8vs" path="res://Enemies/Scripts/states/enemy_state_chase.gd" id="16_v3mb8"]
+[ext_resource type="Resource" uid="uid://c0co5vj5hgk12" path="res://Items/stone.tres" id="17_t43ny"]
 [ext_resource type="PackedScene" uid="uid://bmxmydv0m20du" path="res://Enemies/vision_area.tscn" id="17_ti8pv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mc85u"]
@@ -662,12 +664,28 @@ _data = {
 [sub_resource type="Resource" id="Resource_qq6r0"]
 script = ExtResource("14_jdd1u")
 item = ExtResource("13_gq3d7")
+probability = 75.0
 max_amount = 4
 
 [sub_resource type="Resource" id="Resource_g8f5j"]
 script = ExtResource("14_jdd1u")
 item = ExtResource("15_bpneo")
-probability = 33.0
+probability = 75.0
+max_amount = 3
+
+[sub_resource type="Resource" id="Resource_62wrt"]
+script = ExtResource("14_jdd1u")
+item = ExtResource("16_6qarh")
+probability = 50.0
+metadata/_custom_type_script = "uid://dyht4twncfbe"
+
+[sub_resource type="Resource" id="Resource_srk6i"]
+script = ExtResource("14_jdd1u")
+item = ExtResource("17_t43ny")
+probability = 1.0
+min_amount = 5
+max_amount = 10
+metadata/_custom_type_script = "uid://dyht4twncfbe"
 
 [sub_resource type="Animation" id="Animation_vruw5"]
 length = 0.001
@@ -734,7 +752,8 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_3l85o")
-persistent_id = "Goblin"
+hp = 5
+xp_reward = 8
 
 [node name="HurtBox" parent="." instance=ExtResource("2_vb6ko")]
 position = Vector2(0, -7)
@@ -802,7 +821,7 @@ next_state = NodePath("../Chase")
 [node name="Destroy" type="Node" parent="EnemyStateMachine"]
 script = ExtResource("12_ke2eo")
 decelerate_speed = 5.0
-drops = Array[ExtResource("14_jdd1u")]([SubResource("Resource_qq6r0"), SubResource("Resource_g8f5j")])
+drops = Array[ExtResource("14_jdd1u")]([SubResource("Resource_qq6r0"), SubResource("Resource_g8f5j"), SubResource("Resource_62wrt"), SubResource("Resource_srk6i")])
 
 [node name="Chase" type="Node" parent="EnemyStateMachine" node_paths=PackedStringArray("vision_area", "attack_area", "next_state")]
 script = ExtResource("16_v3mb8")
