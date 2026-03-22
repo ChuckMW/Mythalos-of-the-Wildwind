@@ -19,12 +19,11 @@ position = Vector2(50, 183)
 
 [node name="LevelTransition" parent="." instance=ExtResource("5_ufdyf")]
 position = Vector2(-1, 138)
-level = "uid://dgmsl43adtq2b"
+level = "uid://d15kkg0u8wbme"
 target_transition_area = "LevelTransition2"
 size = 6
 
 [node name="LevelTransition3" parent="." instance=ExtResource("5_ufdyf")]
 position = Vector2(288, 277)
-level = "uid://dgj1ih4ih5g58"
-target_transition_area = "LevelTransition3"
+level = "uid://ca0tor5ldntlv"
 side = 3

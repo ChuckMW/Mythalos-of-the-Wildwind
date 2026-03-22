@@ -160,7 +160,7 @@ text = "Thank you!! Off to make my soup!"
 npc_info = ExtResource("9_ayibn")
 
 [node name="QuestAdvanceTrigger" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction" instance=ExtResource("16_w1c3y")]
-position = Vector2(329, 107)
+position = Vector2(0, 27)
 signal_name = "selected"
 linked_quest = ExtResource("9_2qmuh")
 quest_step = 1
@@ -184,6 +184,7 @@ side = 3
 
 [node name="LevelTransition2" parent="." instance=ExtResource("9_8ejge")]
 position = Vector2(512, 208)
+level = "uid://ccl1bjpdou83a"
 size = 3
 side = 1
 
