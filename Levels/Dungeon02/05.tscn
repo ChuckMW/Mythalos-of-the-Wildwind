@@ -170,7 +170,8 @@ Check if player is on step: return magical flute to nero"
 [node name="DialogText" type="Node" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch/DialogInteraction2"]
 script = ExtResource("13_2t2vi")
 text = "Wow you found my flute!
-It's not much, but here's a reward!"
+It's not much, but here's a reward!
+Look out for giants..."
 npc_info = ExtResource("7_inq4f")
 
 [node name="QuestAdvanceTrigger" parent="NPC_NERO/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch/DialogInteraction2" instance=ExtResource("16_1sd6s")]
