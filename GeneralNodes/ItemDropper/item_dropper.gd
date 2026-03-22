@@ -62,3 +62,11 @@ func _update_texture() -> void:
 
 func _on_slime_enemy_destroyed(hurt_box: HurtBox) -> void:
 	pass # Replace with function body.
+
+
+func _on_door_block_hidden() -> void:
+	pass # Replace with function body.
+
+
+func _on_enemy_counter_enemies_defeated() -> void:
+	pass # Replace with function body.

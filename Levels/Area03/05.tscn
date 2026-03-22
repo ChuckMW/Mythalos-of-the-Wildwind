@@ -20,9 +20,15 @@ position = Vector2(50, 183)
 
 [node name="Slime" parent="." instance=ExtResource("5_6fx25")]
 position = Vector2(423, 96)
+scale = Vector2(2, 2)
+hp = 16
+xp_reward = 5
 
 [node name="Slime2" parent="." instance=ExtResource("5_6fx25")]
 position = Vector2(267, 245)
+scale = Vector2(2, 2)
+hp = 16
+xp_reward = 5
 
 [node name="LevelTransition" parent="." instance=ExtResource("6_2qdjg")]
 position = Vector2(0, 176)

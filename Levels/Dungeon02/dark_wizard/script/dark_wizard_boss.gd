@@ -208,7 +208,7 @@ func defeat() -> void:
 
 func open_dungeon() -> void:
 	persistent_data_handler.set_value()
-	door_block.enabled = false
+	door_block.enabled = false	
 
 
 

@@ -24,6 +24,9 @@ position = Vector2(477, 76)
 
 [node name="Slime3" parent="." instance=ExtResource("5_egw2x")]
 position = Vector2(288, 224)
+scale = Vector2(2, 2)
+hp = 16
+xp_reward = 5
 
 [node name="LevelTransition2" parent="." instance=ExtResource("6_pxohq")]
 position = Vector2(538, 176)
@@ -33,31 +36,56 @@ side = 1
 
 [node name="LevelTransition3" parent="." instance=ExtResource("6_pxohq")]
 position = Vector2(288, -18)
+level = "uid://d15kkg0u8wbme"
 side = 2
 
 [node name="Goblin" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(20, 35)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin2" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(20, 131)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin3" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(20, 80)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin5" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(155, 131)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin6" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(106, 98)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin7" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(106, 176)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin8" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(187, 88)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Goblin4" parent="." instance=ExtResource("7_egw2x")]
 position = Vector2(20, 194)
+scale = Vector2(2, 2)
+hp = 25
+xp_reward = 10
 
 [node name="Pot" parent="." instance=ExtResource("8_pxohq")]
 position = Vector2(235, 47)
@@ -108,6 +136,6 @@ position = Vector2(364, 95)
 position = Vector2(364, 68)
 
 [node name="ItemPickup" parent="." instance=ExtResource("9_1ftoj")]
-position = Vector2(360, 81.355995)
+position = Vector2(360, 81.356)
 item_data = ExtResource("10_lnqh5")
 item_count = 3

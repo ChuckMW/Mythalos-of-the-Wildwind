@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=4 uid="uid://us4d667rylxt"]
+[gd_scene load_steps=46 format=4 uid="uid://us4d667rylxt"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_sj1p7"]
 [ext_resource type="PackedScene" uid="uid://bcskysr5no5a6" path="res://Tile Maps/dungeon_tiles_01.tscn" id="2_dnt6g"]
@@ -18,8 +18,9 @@
 [ext_resource type="Resource" uid="uid://bc035w7hy8e2o" path="res://Items/magical_flute.tres" id="16_lmp51"]
 [ext_resource type="PackedScene" uid="uid://b523kljtfiar7" path="res://quests/utility_nodes/quest_advance_trigger.tscn" id="17_a1her"]
 [ext_resource type="Resource" uid="uid://cvnr3a38pmudn" path="res://quests/recover_lost_flute.tres" id="18_pt50x"]
+[ext_resource type="Resource" uid="uid://dsahpb7gtws3g" path="res://Items/key_dungeon.tres" id="20_h08gi"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8q12o"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sj1p7"]
 texture = ExtResource("3_mjj8i")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -266,7 +267,7 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 16
 physics_layer_0/collision_mask = 0
-sources/1 = SubResource("TileSetAtlasSource_8q12o")
+sources/1 = SubResource("TileSetAtlasSource_sj1p7")
 
 [sub_resource type="Gradient" id="Gradient_4e8fp"]
 offsets = PackedFloat32Array(0.237443, 1)
@@ -997,7 +998,7 @@ blend_mode = 2
 [node name="DarkWizardBoss" type="Node2D" parent="."]
 y_sort_enabled = true
 script = ExtResource("7_o1vpc")
-max_hp = 20
+max_hp = 22
 
 [node name="PersistentDataHandler" parent="DarkWizardBoss" instance=ExtResource("8_t81md")]
 
@@ -1148,3 +1149,9 @@ settings_summary = "UPDATE QUEST:
 Quest: Recover Lost Magical Flute
 Step: 2 - find the magical flute
 Complete: false"
+
+[node name="ItemDropper" parent="." instance=ExtResource("15_vln1m")]
+position = Vector2(230, 275)
+item_data = ExtResource("20_h08gi")
+
+[connection signal="drop_collected" from="DarkWizardBoss/ItemDropper" to="ItemDropper" method="drop_item"]

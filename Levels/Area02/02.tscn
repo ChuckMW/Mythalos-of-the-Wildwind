@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=4 uid="uid://cmgjywwr5ji1g"]
+[gd_scene load_steps=32 format=4 uid="uid://cmgjywwr5ji1g"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_soc3i"]
 [ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="2_jmgii"]
@@ -28,7 +28,6 @@
 [ext_resource type="Resource" uid="uid://ommu74ikveqs" path="res://Items/ability_arrow.tres" id="29_3iqi3"]
 [ext_resource type="Resource" uid="uid://dsntgc8lrd42r" path="res://Items/ability_grapple.tres" id="30_f63i0"]
 [ext_resource type="PackedScene" uid="uid://cpohuml8sje4u" path="res://Items/item_pickup/item_pickup.tscn" id="31_bcbqo"]
-[ext_resource type="Resource" uid="uid://c82m1l2i0u2l0" path="res://Items/bomb.tres" id="32_pnygy"]
 [ext_resource type="Resource" uid="uid://cixpflhl0cjvo" path="res://Items/gem.tres" id="34_7wlsj"]
 [ext_resource type="PackedScene" uid="uid://b0q1f74icbihy" path="res://Interactables/grapple_post/grapple_post.tscn" id="35_0fgu5"]
 
@@ -43,7 +42,7 @@ func _ready() -> void:
 
 
 func quest_complete() -> void:
-	PlayerManager.INVENTORY_DATA.use_item( load(\"res://Items/magical_flute.tres\") )
+	PlayerManager.INVENTORY_DATA.use_item( load(\"res://Items/stone.tres\") )
 	pass
 "
 
@@ -464,11 +463,6 @@ item_data = ExtResource("29_3iqi3")
 [node name="Treasure-chest5" parent="." instance=ExtResource("25_m0syn")]
 position = Vector2(-7, 371)
 item_data = ExtResource("30_f63i0")
-
-[node name="ItemPickup" parent="." instance=ExtResource("31_bcbqo")]
-position = Vector2(273, 371)
-item_data = ExtResource("32_pnygy")
-item_count = 5
 
 [node name="ItemPickup4" parent="." instance=ExtResource("31_bcbqo")]
 position = Vector2(257, 412)

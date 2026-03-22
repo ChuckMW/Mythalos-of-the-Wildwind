@@ -552,7 +552,7 @@ side = 2
 
 [node name="Goblin2" parent="." instance=ExtResource("10_shyqb")]
 position = Vector2(396, 114)
-hp = 1
+hp = 13
 xp_reward = 50
 
 [node name="Pot6" parent="." instance=ExtResource("11_2hwv3")]

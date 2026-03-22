@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://d1ygu3eu3n4gl"]
+[gd_scene load_steps=13 format=4 uid="uid://d1ygu3eu3n4gl"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_ih5cr"]
 [ext_resource type="AudioStream" uid="uid://bss1hbkoufxql" path="res://Levels/music/example_music_03.ogg" id="2_rbbpx"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ch2oxh3rsa2fr" path="res://Interactables/dungeon/pressure_plate.tscn" id="9_5qspd"]
 [ext_resource type="PackedScene" uid="uid://da4qq8gb0idce" path="res://Interactables/dungeon/barred_door.tscn" id="10_kyw00"]
 [ext_resource type="PackedScene" uid="uid://b4jqibhvnwmda" path="res://Interactables/dungeon/pushable_statue.tscn" id="11_55bac"]
+[ext_resource type="PackedScene" uid="uid://ts44atx75aww" path="res://Interactables/dungeon/locked_door.tscn" id="12_rbbpx"]
 
 [node name="01" type="Node2D"]
 script = ExtResource("1_ih5cr")
@@ -64,6 +65,10 @@ position = Vector2(224, 55)
 position = Vector2(320, 113)
 persistent = true
 persistent_location = Vector2(191, 114)
+
+[node name="LockedDoor" parent="." instance=ExtResource("12_rbbpx")]
+position = Vector2(290, 202)
+rotation = -3.1415927
 
 [connection signal="entered_from_here" from="LevelTransition" to="LevelTransition/QuestActivatedSwitch/QuestAdvanceTrigger" method="advance_quest"]
 [connection signal="activated" from="PressurePlate" to="BarredDoor" method="open_door"]
