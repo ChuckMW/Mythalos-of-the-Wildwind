@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dr4blo7ya448q" path="res://Levels/player_spawn.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://vlpiuopcomwi" path="res://Levels/level_transition.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://b7x3cvq6i0qvf" path="res://Enemies/Slime/slime.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://GeneralNodes/Checkpoint/checkpoint.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://cldjbf03xmdqt" path="res://Interactables/TreasureChest/treasure-chest.tscn" id="6"]
+[ext_resource type="Resource" uid="uid://bi48vid6jl4ua" path="res://Items/potion.tres" id="7"]
+[ext_resource type="Resource" uid="uid://cixpflhl0cjvo" path="res://Items/gem.tres" id="8"]
+
+[sub_resource type="RectangleShape2D" id="WallTop"]
+size = Vector2(544, 16)
+
+[sub_resource type="RectangleShape2D" id="WallBottom"]
+size = Vector2(544, 16)
+
+[node name="Area04_01" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -100
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 544.0
+offset_bottom = 352.0
+color = Color(0.32, 0.52, 0.26, 1)
+mouse_filter = 2
+position = Vector2(-16, -16)
+
+[node name="WallTop" type="StaticBody2D" parent="."]
+position = Vector2(256, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop"]
+shape = SubResource("WallTop")
+
+[node name="WallBottom" type="StaticBody2D" parent="."]
+position = Vector2(256, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom"]
+shape = SubResource("WallBottom")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("2")]
+position = Vector2(48, 160)
+
+[node name="Checkpoint" parent="." instance=ExtResource("5")]
+position = Vector2(96, 160)
+checkpoint_id = "area04_01_checkpoint"
+
+[node name="Slime" parent="." instance=ExtResource("4")]
+position = Vector2(320, 112)
+scale = Vector2(1.5, 1.5)
+hp = 12
+xp_reward = 6
+
+[node name="Slime2" parent="." instance=ExtResource("4")]
+position = Vector2(384, 224)
+scale = Vector2(1.5, 1.5)
+hp = 12
+xp_reward = 6
+
+[node name="PotionChest" parent="." instance=ExtResource("6")]
+position = Vector2(448, 80)
+item_data = ExtResource("7")
+quantity = 1
+
+[node name="GemChest" parent="." instance=ExtResource("6")]
+position = Vector2(448, 240)
+item_data = ExtResource("8")
+quantity = 3
+
+[node name="LevelTransition" parent="." instance=ExtResource("3")]
+position = Vector2(0, 160)
+level = "res://Levels/Area03/05.tscn"
+target_transition_area = "Area04Entry"
+size = 3
+side = 0
+
+[node name="LevelTransition2" parent="." instance=ExtResource("3")]
+position = Vector2(512, 160)
+level = "res://Levels/Area04/02.tscn"
+target_transition_area = "LevelTransition"
+size = 3
+side = 1

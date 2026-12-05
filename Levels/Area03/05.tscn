@@ -40,3 +40,10 @@ size = 3
 position = Vector2(288, -18)
 level = "uid://dt4qeedpxl3dj"
 side = 2
+
+[node name="Area04Entry" parent="." instance=ExtResource("6_2qdjg")]
+position = Vector2(560, 176)
+level = "res://Levels/Area04/01.tscn"
+target_transition_area = "LevelTransition"
+size = 3
+side = 1

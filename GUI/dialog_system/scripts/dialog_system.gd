@@ -97,11 +97,13 @@ func show_dialog( _items : Array[ DialogItem ] ) -> void:
 
 ## Hide Dialog System UI
 func hide_dialog() -> void:
+	var was_active : bool = is_active
 	is_active = false
 	choice_options.visible = false
 	dialog_ui.visible = false
 	dialog_ui.process_mode = Node.PROCESS_MODE_DISABLED
-	get_tree().paused = false
+	if was_active:
+		get_tree().paused = false
 	finished.emit()
 	pass
 
@@ -141,9 +143,12 @@ func start_dialog_cutscene( _d : DialogCutscene ) -> void:
 func set_dialog_text( _d : DialogText ) -> void:
 	content.text = _d.text
 	choice_options.visible = false
-	name_label.text = _d.npc_info.npc_name
-	portrait_sprite.texture = _d.npc_info.portrait
-	portrait_sprite.audio_pitch_base = _d.npc_info.dialog_audio_pitch
+	name_label.text = _d.npc_info.npc_name if _d.npc_info else ""
+	if _d.npc_info:
+		portrait_sprite.texture = _d.npc_info.portrait
+		portrait_sprite.audio_pitch_base = _d.npc_info.dialog_audio_pitch
+	else:
+		portrait_sprite.texture = null
 	content.visible_characters = 0
 	text_length = content.get_total_character_count()
 	plain_text = content.get_parsed_text()
@@ -171,6 +176,9 @@ func set_dialog_choice( _d : DialogChoice ) -> void:
 		return
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if _d.dialog_branches.is_empty() or choice_options.get_child_count() == 0:
+		waiting_for_choice = false
+		return
 	choice_options.get_child( 0 ).grab_focus()
 	pass
 
@@ -187,7 +195,7 @@ func _dialog_choice_selected( _d : DialogBranch ) -> void:
 func _on_timer_timeout() -> void:
 	content.visible_characters += 1
 	if content.visible_characters <= text_length:
-		letter_added.emit( plain_text[ content.visible_characters - 1 ] )
+		letter_added.emit( plain_text.substr( content.visible_characters - 1, 1 ) )
 		start_timer()
 	else:
 		show_dialog_button_indicator( true )
@@ -211,8 +219,14 @@ func show_dialog_button_indicator( _is_visible : bool ) -> void:
 
 func start_timer() -> void:
 	timer.wait_time = text_speed
-	# Manipulate wait_time
-	var _char = plain_text[ content.visible_characters - 1 ]
+
+	if plain_text.is_empty() or content.visible_characters <= 0 or content.visible_characters > plain_text.length():
+		timer.stop()
+		text_in_progress = false
+		show_dialog_button_indicator( true )
+		return
+
+	var _char := plain_text.substr( content.visible_characters - 1, 1 )
 	if '.!?:;'.contains( _char ):
 		timer.wait_time *= 4
 	elif ', '.contains( _char ):
