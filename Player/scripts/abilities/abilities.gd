@@ -60,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle_ability() -> void:
 	if abilities.count( "" ) == abilities.size():
+		selected_ability = 0
 		return
 	selected_ability = wrapi( selected_ability + 1, 0, 4 )
 	while abilities[ selected_ability ] == "":
@@ -139,8 +140,19 @@ func _on_game_loaded() -> void:
 	pass
 
 
+
+## Clear abilities when starting a new game.
+func reset() -> void:
+	abilities.clear()
+	for i in 4:
+		abilities.append( "" )
+	selected_ability = 0
+	boomerang_instance = null
+	setup_abilities()
+	pass
+
+
 func _on_ability_acquired( _ability : AbilityItemData ) -> void:
-	print( "Give abillity: ", _ability.type )
 	# BOOMERANG, GRAPPLE, ARROW, BOMB
 	match _ability.type:
 		_ability.Type.BOOMERANG:

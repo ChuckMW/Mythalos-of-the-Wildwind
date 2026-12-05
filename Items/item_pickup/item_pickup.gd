@@ -40,6 +40,8 @@ func _on_body_entered( b ) -> void:
 				item_picked_up()
 			elif PlayerManager.INVENTORY_DATA.add_item( item_data, item_count ) == true:
 				item_picked_up()
+			else:
+				PlayerHud.queue_notification( "Inventory Full", item_data.name + " could not be picked up." )
 	pass
 
 

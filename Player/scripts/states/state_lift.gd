@@ -12,7 +12,8 @@ func enter() -> void:
 	player.update_animation( "lift" )
 	if start_anim_late == true:
 		player.animation_player.seek( 0.2 )
-	player.animation_player.animation_finished.connect( state_complete )
+	if not player.animation_player.animation_finished.is_connected( state_complete ):
+		player.animation_player.animation_finished.connect( state_complete )
 	player.audio.stream = lift_audio
 	player.audio.play()
 	pass
@@ -21,6 +22,8 @@ func enter() -> void:
 ## What happens when the player exits this State?
 func exit() -> void:
 	start_anim_late = false
+	if player.animation_player.animation_finished.is_connected( state_complete ):
+		player.animation_player.animation_finished.disconnect( state_complete )
 	pass
 
 
@@ -42,6 +45,9 @@ func handle_input( _event: InputEvent ) -> State:
 
 
 func state_complete( _a : String ) -> void:
-	player.animation_player.animation_finished.disconnect( state_complete )
+	if state_machine.current_state != self:
+		return
+	if player.animation_player.animation_finished.is_connected( state_complete ):
+		player.animation_player.animation_finished.disconnect( state_complete )
 	state_machine.change_state( carry )
 	pass

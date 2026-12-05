@@ -160,6 +160,30 @@ func revive_player() -> void:
 
 
 
+## Restore every value that belongs to a fresh save file.
+func reset_state() -> void:
+	max_hp = 8
+	hp = max_hp
+	level = 1
+	xp = 0
+	attack = 1
+	defense = 1
+	defense_bonus = 0
+	arrow_count = 10
+	bomb_count = 10
+	invulnerable = false
+	velocity = Vector2.ZERO
+	direction = Vector2.ZERO
+	cardinal_direction = Vector2.DOWN
+	sprite.scale.x = 1
+	hit_box.monitoring = true
+	update_hp( 0 )
+	update_damage_values()
+	player_abilities.reset()
+	state_machine.change_state( $StateMachine/Idle )
+
+
+
 func update_damage_values() -> void:
 	var damage_value : int = attack + PlayerManager.INVENTORY_DATA.get_attack_bonus()
 	%AttackHurtBox.damage = damage_value

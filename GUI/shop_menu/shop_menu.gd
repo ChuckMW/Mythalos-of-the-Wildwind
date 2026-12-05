@@ -51,7 +51,6 @@ func _unhandled_input( event: InputEvent ) -> void:
 
 
 func show_menu( items : Array[ ItemData], dialog_triggered : bool = true ) -> void:
-	print( items, items.size() )
 	if dialog_triggered:
 		await DialogSystem.finished
 	enable_menu()
@@ -131,9 +130,13 @@ func purchase_item( item : ItemData ) -> void:
 	var can_purchase : bool = get_item_quantity( currency ) >= item.cost
 	
 	if can_purchase:
-		play_audio( PURCHASE )
 		var inv : InventoryData = PlayerManager.INVENTORY_DATA
-		inv.add_item( item )
+		# Only charge the player if the item actually made it into inventory.
+		if not inv.add_item( item ):
+			play_audio( ERROR )
+			PlayerHud.queue_notification( "Inventory Full", item.name + " could not be purchased." )
+			return
+		play_audio( PURCHASE )
 		inv.use_item( currency, item.cost )
 		update_gems()
 		update_item_details( item )

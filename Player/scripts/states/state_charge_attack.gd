@@ -99,7 +99,8 @@ func charge_attack() -> void:
 	player.make_invulnerable( _duration )
 	charge_spin_hurt_box.monitoring = true
 	await get_tree().create_timer( _duration * 0.875 ).timeout
-	state_machine.change_state( idle )
+	if state_machine.current_state == self:
+		state_machine.change_state( idle )
 	pass
 
 

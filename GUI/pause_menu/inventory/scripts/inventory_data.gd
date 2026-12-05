@@ -1,5 +1,7 @@
 class_name InventoryData extends Resource
 
+const DEFAULT_RESOURCE : String = "res://GUI/pause_menu/inventory/player_inventory.tres"
+
 signal equipment_changed
 signal ability_acquired( ability : AbilityItemData )
 
@@ -24,6 +26,14 @@ func equipment_slots() -> Array[ SlotData ]:
 
 
 func add_item( item : ItemData, count : int = 1 ) -> bool:
+	if item == null:
+		return false
+	if count == 0:
+		return true
+	# Negative counts are used by content to consume an item on turn-in.
+	if count < 0:
+		return use_item( item, -count )
+	
 	if item is AbilityItemData:
 		ability_acquired.emit( item )
 		return true
@@ -43,14 +53,45 @@ func add_item( item : ItemData, count : int = 1 ) -> bool:
 			new.changed.connect( slot_changed )
 			return true
 	
-	print( "inventory was full!" )
+	push_warning( "Inventory was full! Could not add item: " + item.name )
 	return false
 
 
 func connect_slots() -> void:
 	for s in slots:
 		if s:
-			s.changed.connect( slot_changed )
+			if not s.changed.is_connected( slot_changed ):
+				s.changed.connect( slot_changed )
+
+
+func disconnect_slots() -> void:
+	for s in slots:
+		if s:
+			if s.changed.is_connected( slot_changed ):
+				s.changed.disconnect( slot_changed )
+
+
+## Restore the inventory to the state stored in player_inventory.tres.
+func reset_to_default() -> void:
+	var fresh : InventoryData = ResourceLoader.load(
+			DEFAULT_RESOURCE, "", ResourceLoader.CACHE_MODE_IGNORE
+	) as InventoryData
+	if fresh == null:
+		push_error( "Could not load default inventory: " + DEFAULT_RESOURCE )
+		return
+	
+	disconnect_slots()
+	slots.clear()
+	for s in fresh.slots:
+		if s:
+			var copy : SlotData = SlotData.new()
+			copy.item_data = s.item_data
+			copy.quantity = s.quantity
+			slots.append( copy )
+		else:
+			slots.append( null )
+	connect_slots()
+	equipment_changed.emit()
 
 
 func slot_changed() -> void:
@@ -89,20 +130,28 @@ func item_to_save( slot : SlotData ) -> Dictionary:
 
 func parse_save_data( save_data : Array ) -> void:
 	var array_size = slots.size()
+	disconnect_slots()
 	slots.clear()
 	slots.resize( array_size )
-	for i in save_data.size():
+	var count : int = mini( save_data.size(), array_size )
+	for i in count:
 		slots[ i ] = item_from_save( save_data[ i ] )
 	connect_slots()
+	equipment_changed.emit()
 
 
 
 func item_from_save( save_object : Dictionary ) -> SlotData:
-	if save_object.item == "":
+	var item_path : String = str( save_object.get( "item", "" ) )
+	if item_path == "":
+		return null
+	var item : ItemData = load( item_path ) as ItemData
+	if item == null:
+		push_warning( "Save data references a missing item: " + item_path )
 		return null
 	var new_slot : SlotData = SlotData.new()
-	new_slot.item_data = load( save_object.item )
-	new_slot.quantity = int( save_object.quantity )
+	new_slot.item_data = item
+	new_slot.quantity = int( save_object.get( "quantity", 0 ) )
 	return new_slot
 
 
@@ -175,19 +224,39 @@ func get_defense_bonus_diff( item : EquipableItemData ) -> int:
 
 func get_equipment_bonus( bonus_type : EquipableItemModifier.Type, compare : EquipableItemData = null ) -> int:
 	var bonus : int = 0
+	var equipment : Array[ SlotData ] = equipment_slots()
 	
-	for s in equipment_slots():
-		if s == null:
-			continue
-		var e : EquipableItemData = s.item_data
+	for i in equipment.size():
+		var s : SlotData = equipment[ i ]
+		var e : EquipableItemData = ( s.item_data as EquipableItemData ) if s else null
+		# Equipment slots store armour, weapon, amulet, ring in that order,
+		# so an empty slot still needs to be compared against the matching
+		# item type when previewing stats.
 		if compare:
-			if e.type == compare.type:
+			if e != null and e.type == compare.type:
 				e = compare
+			elif e == null and _equipment_slot_type( i ) == compare.type:
+				e = compare
+		if e == null:
+			continue
 		for m in e.modifiers:
-			if m.type == bonus_type:
+			if m and m.type == bonus_type:
 				bonus += m.value
 	
 	return bonus
+
+
+
+func _equipment_slot_type( index : int ) -> EquipableItemData.Type:
+	match index:
+		0:
+			return EquipableItemData.Type.ARMOR
+		1:
+			return EquipableItemData.Type.WEAPON
+		2:
+			return EquipableItemData.Type.AMULET
+		_:
+			return EquipableItemData.Type.RING
 
 
 func get_item_held_quantity( _item : ItemData ) -> int:

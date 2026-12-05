@@ -19,7 +19,7 @@ func _ready() -> void:
 	PlayerHud.visible = false
 	PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED
 	
-	if SaveManager.get_save_file() == null:
+	if not SaveManager.has_save():
 		button_continue.disabled = true
 		button_continue.visible = false
 	
@@ -46,6 +46,10 @@ func setup_title_screen() -> void:
 
 func start_game() -> void:
 	play_audio( button_press_audio )
+	# Wipe every piece of progress before loading the first level.
+	SaveManager.reset_save()
+	QuestManager.reset()
+	PlayerManager.reset_for_new_game()
 	LevelManager.load_new_level( START_LEVEL, "", Vector2.ZERO )
 	pass
 

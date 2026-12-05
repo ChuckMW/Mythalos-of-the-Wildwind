@@ -11,7 +11,7 @@ var interact_handled : bool = true
 var player : Player
 var player_spawned : bool = false
 
-var level_requirements = [ 0, 50, 100, 200, 400, 800, 1500, 3000, 6000, 12000, 2500 ]
+var level_requirements = [ 0, 50, 100, 200, 400, 800, 1500, 3000, 6000, 12000, 24000 ]
 #var level_requirements = [ 0, 5, 10, 20, 40 ]
 
 
@@ -25,6 +25,17 @@ func _ready() -> void:
 func add_player_instance() -> void:
 	player = PLAYER.instantiate()
 	add_child( player )
+	pass
+
+
+
+## Reset all persistent player state for a brand new game.
+func reset_for_new_game() -> void:
+	player_spawned = false
+	interact_handled = true
+	INVENTORY_DATA.reset_to_default()
+	if player:
+		player.reset_state()
 	pass
 
 

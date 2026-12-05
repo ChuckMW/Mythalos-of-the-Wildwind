@@ -68,7 +68,8 @@ func exit() -> void:
 	grapple_hook.visible = false
 	grapple_hurt_box.monitoring = false
 	chain_audio_player.stop()
-	tween.kill()
+	if tween and tween.is_valid():
+		tween.kill()
 	nine_patch_rect.size.y = nine_patch_size
 	pass
 
@@ -147,6 +148,8 @@ func shoot_grapple() -> void:
 
 
 func grapple_player() -> void:
+	if state_machine.current_state != self:
+		return
 	if tween:
 		tween.kill()
 	play_audio( grapple_stick_audio )
@@ -176,6 +179,8 @@ func grapple_player() -> void:
 
 
 func return_grapple() -> void:
+	if state_machine.current_state != self:
+		return
 	if tween:
 		tween.kill()
 	
@@ -197,6 +202,8 @@ func return_grapple() -> void:
 
 func grapple_finished() -> void:
 	player.set_collision_mask_value( 4, true )
+	if state_machine.current_state != self:
+		return
 	next_state = idle
 	pass
 

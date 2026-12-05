@@ -80,7 +80,7 @@ func show_game_over_screen() -> void:
 	game_over.visible = true
 	game_over.mouse_filter = Control.MOUSE_FILTER_STOP
 	
-	var can_continue : bool = SaveManager.get_save_file() != null
+	var can_continue : bool = SaveManager.has_save()
 	continue_button.visible = can_continue
 	
 	animation_player.play("show_game_over")
@@ -153,20 +153,21 @@ func queue_notification( _title : String, _message : String ) -> void:
 func update_ability_items( items : Array[String] ) -> void:
 	var ability_items : Array[ Node ] = ability_items.get_children()
 	for i in ability_items.size():
-		if items[ i ] == "":
-			ability_items[ i ].visible = false
-		else:
-			ability_items[ i ].visible = true
+		var ability_name : String = items[ i ] if i < items.size() else ""
+		ability_items[ i ].visible = ability_name != ""
 	pass
 
 
 func update_ability_ui( ability_index : int ) -> void:
 	var _items : Array[ Node ] = ability_items.get_children()
+	if _items.is_empty():
+		return
 	for a in _items:
 		a.self_modulate = Color(1,1,1,0)
 		a.modulate = Color(0.6,0.6,0.6,0.8)
-	_items[ ability_index ].self_modulate = Color(1,1,1,1)
-	_items[ ability_index ].modulate = Color(1,1,1,1)
+	var index : int = clampi( ability_index, 0, _items.size() - 1 )
+	_items[ index ].self_modulate = Color(1,1,1,1)
+	_items[ index ].modulate = Color(1,1,1,1)
 	play_audio( button_focus_audio )
 	pass
 

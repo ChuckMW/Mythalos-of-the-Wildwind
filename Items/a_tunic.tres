@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EquipableItemData" load_steps=8 format=3 uid="uid://gjda8on0uyn5"]
+[gd_resource type="Resource" script_class="EquipableItemData" format=3 uid="uid://gjda8on0uyn5"]
 
 [ext_resource type="Script" uid="uid://bwq22ry1guuwt" path="res://Items/item_effects/item_effect.gd" id="1_vstqj"]
 [ext_resource type="Script" uid="uid://cvlavxf8cfh2r" path="res://Items/scripts/equipable_item_modifier.gd" id="2_b6mtu"]

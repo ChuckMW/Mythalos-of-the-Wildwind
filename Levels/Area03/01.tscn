@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://d15kkg0u8wbme"]
+[gd_scene format=4 uid="uid://d15kkg0u8wbme"]
 
 [ext_resource type="Script" uid="uid://d2eyblbal755o" path="res://Levels/scripts/level.gd" id="1_2slyk"]
 [ext_resource type="AudioStream" uid="uid://io7jxqk648xa" path="res://Levels/music/example_music_01.ogg" id="2_l8hxp"]
@@ -33,44 +33,44 @@ func _ready() -> void:
 
 
 func quest_complete() -> void:
-	PlayerManager.INVENTORY_DATA.use_item( load(\"res://Items/magical_flute.tres\") )
+	PlayerManager.INVENTORY_DATA.use_item( load(\"res://Items/stone.tres\") )
 	pass
 "
 
-[node name="01" type="Node2D"]
+[node name="01" type="Node2D" unique_id=351321138]
 y_sort_enabled = true
 script = ExtResource("1_2slyk")
 music = ExtResource("2_l8hxp")
 
-[node name="grass-tiles-01" parent="." instance=ExtResource("3_2lcyc")]
+[node name="grass-tiles-01" parent="." unique_id=1526650476 instance=ExtResource("3_2lcyc")]
 tile_map_data = PackedByteArray("AAD/////AAACAAQAAAD//wAAAAACAAUAAAD//wEAAAACAAYAAAD//wIAAAANAAQAAAD//wMAAAANAAUAAAD//wQAAAANAAUAAAD//wUAAAANAAUAAAD//wYAAAANAAUAAAD//wcAAAANAAUAAAD//wgAAAANAAUAAAD//wkAAAANAAUAAAAAAP//AAADAAQAAAAAAAAAAAADAAUAAAAAAAEAAAADAAYAAAAAAAIAAAAOAAQAAAAAAAMAAAAOAAUAAAAAAAQAAAAOAAUAAAAAAAUAAAAOAAUAAAAAAAYAAAAOAAUAAAAAAAcAAAAOAAUAAAAAAAgAAAAOAAUAAAAAAAkAAAAOAAUAAAABAP//AAAEAAQAAAABAAAAAAAEAAUAAAABAAEAAAAEAAYAAAABAAIAAAACAAAAAAABAAMAAAACAAAAAAABAAQAAAACAAAAAAABAAUAAAACAAAAAAABAAYAAAACAAAAAAABAAcAAAACAAAAAAABAAgAAAACAAAAAAABAAkAAAAKAAQAAAACAP//AAADAAQAAAACAAAAAAADAAUAAAACAAEAAAADAAYAAAACAAIAAAADAAAAAAACAAMAAAADAAAAAAACAAQAAAADAAAAAAACAAUAAAADAAAAAAACAAYAAAADAAAAAAACAAcAAAADAAAAAAACAAgAAAADAAAAAAACAAkAAAALAAQAAAADAP//AAACAAQAAAADAAAAAAACAAUAAAADAAEAAAACAAYAAAADAAIAAAADAAAAAAADAAMAAAADAAAAAAADAAQAAAADAAAAAAADAAUAAAADAAAAAAADAAYAAAADAAAAAAADAAcAAAADAAAAAAADAAgAAAADAAAAAAADAAkAAAAMAAQAAAAEAP//AAADAAQAAAAEAAAAAAADAAUAAAAEAAEAAAADAAYAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAANAAQAAAAFAP//AAAEAAQAAAAFAAAAAAAEAAUAAAAFAAEAAAAEAAYAAAAFAAIAAAABAAAAAAAFAAMAAAABAAAAAAAFAAQAAAABAAAAAAAFAAUAAAABAAAAAAAFAAYAAAABAAAAAAAFAAcAAAABAAAAAAAFAAgAAAABAAAAAAAFAAkAAAANAAQAAAAGAP//AAAEAAQAAAAGAAAAAAAEAAUAAAAGAAEAAAAEAAYAAAAGAAIAAAACAAAAAAAGAAMAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAACAAAAAAAGAAYAAAACAAAAAAAGAAcAAAACAAAAAAAGAAgAAAACAAAAAAAGAAkAAAAOAAQAAAAHAP//AAACAAQAAAAHAAAAAAACAAUAAAAHAAEAAAACAAYAAAAHAAIAAAADAAAAAAAHAAMAAAADAAAAAAAHAAQAAAADAAAAAAAHAAUAAAADAAAAAAAHAAYAAAADAAAAAAAHAAcAAAADAAAAAAAHAAgAAAADAAAAAAAHAAkAAAAAAAIAAAAIAP//AAADAAQAAAAIAAAAAAADAAUAAAAIAAEAAAADAAYAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAIAAAAJAP//AAAEAAQAAAAJAAAAAAAEAAUAAAAJAAEAAAAEAAYAAAAJAAIAAAABAAAAAAAJAAMAAAABAAAAAAAJAAQAAAABAAAAAAAJAAUAAAABAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAJAAgAAAABAAAAAAAJAAkAAAAKAAQAAAAKAP//AAACAAQAAAAKAAAAAAACAAUAAAAKAAEAAAACAAYAAAAKAAIAAAACAAAAAAAKAAMAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAACAAAAAAAKAAYAAAACAAAAAAAKAAcAAAACAAAAAAAKAAgAAAACAAAAAAAKAAkAAAALAAQAAAALAP//AAAEAAQAAAALAAAAAAAEAAUAAAALAAEAAAAEAAYAAAALAAIAAAADAAAAAAALAAMAAAADAAAAAAALAAQAAAADAAAAAAALAAUAAAADAAAAAAALAAYAAAADAAAAAAALAAcAAAADAAAAAAALAAgAAAADAAAAAAALAAkAAAAMAAQAAAAMAP//AAACAAQAAAAMAAAAAAACAAUAAAAMAAEAAAADAAYAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAANAAQAAAANAP//AAACAAQAAAANAAAAAAACAAUAAAANAAEAAAACAAYAAAANAAIAAAABAAAAAAANAAMAAAABAAAAAAANAAQAAAABAAAAAAANAAUAAAABAAAAAAANAAYAAAABAAAAAAANAAcAAAABAAAAAAANAAgAAAABAAAAAAANAAkAAAAOAAQAAAAOAP//AAADAAQAAAAOAAAAAAADAAUAAAAOAAEAAAADAAYAAAAOAAIAAAAKAAQAAAAOAAMAAAAKAAYAAAAOAAQAAAAKAAcAAAAOAAUAAAACAAAAAAAOAAYAAAACAAAAAAAOAAcAAAACAAAAAAAOAAgAAAAKAAQAAAAOAAkAAAAKAAUAAAAPAP//AAAEAAQAAAAPAAAAAAAEAAUAAAAPAAEAAAAEAAYAAAAPAAIAAAALAAQAAAAPAAMAAAALAAYAAAAPAAQAAAALAAcAAAAPAAUAAAADAAAAAAAPAAYAAAADAAAAAAAPAAcAAAADAAAAAAAPAAgAAAALAAQAAAAPAAkAAAALAAUAAAA=")
 
-[node name="NPC_Quan" parent="." instance=ExtResource("8_64cus")]
+[node name="NPC_Quan" parent="." unique_id=2092473925 instance=ExtResource("8_64cus")]
 position = Vector2(331, 116)
 motion_mode = 1
 wall_min_slide_angle = 1.3351768
 npc_resource = ExtResource("9_ayibn")
 
-[node name="NpcBehaviorPatrol" parent="NPC_Quan" instance=ExtResource("10_2qmuh")]
+[node name="NpcBehaviorPatrol" parent="NPC_Quan" unique_id=1869252905 instance=ExtResource("10_2qmuh")]
 
-[node name="PatrolLocation" parent="NPC_Quan/NpcBehaviorPatrol" instance=ExtResource("11_d1wt6")]
+[node name="PatrolLocation" parent="NPC_Quan/NpcBehaviorPatrol" unique_id=139685471 instance=ExtResource("11_d1wt6")]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(87.00001, 3)
 
-[node name="PatrolLocation2" parent="NPC_Quan/NpcBehaviorPatrol" instance=ExtResource("11_d1wt6")]
+[node name="PatrolLocation2" parent="NPC_Quan/NpcBehaviorPatrol" unique_id=2015027962 instance=ExtResource("11_d1wt6")]
 modulate = Color(1, 1, 0, 1)
 position = Vector2(55, 100)
 
-[node name="PatrolLocation3" parent="NPC_Quan/NpcBehaviorPatrol" instance=ExtResource("11_d1wt6")]
+[node name="PatrolLocation3" parent="NPC_Quan/NpcBehaviorPatrol" unique_id=518666822 instance=ExtResource("11_d1wt6")]
 modulate = Color(0, 1, 0, 1)
 position = Vector2(-48, 48)
 wait_time = 3.0
 
-[node name="PatrolLocation4" parent="NPC_Quan/NpcBehaviorPatrol" instance=ExtResource("11_d1wt6")]
+[node name="PatrolLocation4" parent="NPC_Quan/NpcBehaviorPatrol" unique_id=1280449045 instance=ExtResource("11_d1wt6")]
 modulate = Color(0, 1, 1, 1)
 position = Vector2(-45, 14)
 
-[node name="QuestActivatedSwitch" parent="NPC_Quan" instance=ExtResource("4_7igf3")]
+[node name="QuestActivatedSwitch" parent="NPC_Quan" unique_id=1562777554 instance=ExtResource("4_7igf3")]
 remove_when_activated = true
 react_to_global_signal = true
 linked_quest = ExtResource("9_2qmuh")
@@ -78,53 +78,52 @@ settings_summary = "UPDATE QUEST:
 Quest: Short Quest
 Checking if player has quest"
 
-[node name="DialogInteraction" parent="NPC_Quan/QuestActivatedSwitch" instance=ExtResource("12_fuafm")]
+[node name="DialogInteraction" parent="NPC_Quan/QuestActivatedSwitch" unique_id=168850399 instance=ExtResource("12_fuafm")]
 
-[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction"]
+[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction" unique_id=1460219326]
 script = ExtResource("13_00dsy")
 text = "Yo! Hero! I need you to find my Stone I left somewhere........ Im making stone soup!!!! "
 npc_info = ExtResource("9_ayibn")
 
-[node name="DialogChoice" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction"]
+[node name="DialogChoice" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction" unique_id=1374218094]
 script = ExtResource("14_1t36o")
 npc_info = ExtResource("9_ayibn")
 
-[node name="DialogBranch" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice"]
+[node name="DialogBranch" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice" unique_id=565493797]
 script = ExtResource("15_vujgx")
 text = "Ya, Ill take a look!"
 npc_info = ExtResource("9_ayibn")
 
-[node name="QuestAdvanceTrigger" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" instance=ExtResource("16_w1c3y")]
+[node name="QuestAdvanceTrigger" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" unique_id=2006618119 instance=ExtResource("16_w1c3y")]
 position = Vector2(329, 107)
 signal_name = "selected"
 linked_quest = ExtResource("9_2qmuh")
-quest_step = 1
 settings_summary = "UPDATE QUEST:
 Quest: Stone Soup
-Step: 1 - find the stone.
+Step: 0 - N/A
 Complete: false"
 
-[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch"]
+[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" unique_id=1315496829]
 script = ExtResource("13_00dsy")
 text = "Thank you hero! You are a true specimen!"
 npc_info = ExtResource("9_ayibn")
 
-[node name="DialogText2" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch"]
+[node name="DialogText2" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch" unique_id=1488457423]
 script = ExtResource("13_00dsy")
 text = "Oh, and be careful with it, its dear to me...."
 npc_info = ExtResource("9_ayibn")
 
-[node name="DialogBranch2" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice"]
+[node name="DialogBranch2" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice" unique_id=337737830]
 script = ExtResource("15_vujgx")
 text = "No thanks..."
 npc_info = ExtResource("9_ayibn")
 
-[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch2"]
+[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch/DialogInteraction/DialogChoice/DialogBranch2" unique_id=1847660519]
 script = ExtResource("13_00dsy")
 text = "Welp, thanks anyways...."
 npc_info = ExtResource("9_ayibn")
 
-[node name="QuestActivatedSwitch3" type="Node2D" parent="NPC_Quan"]
+[node name="QuestActivatedSwitch3" type="Node2D" parent="NPC_Quan" unique_id=635247889]
 script = ExtResource("18_tyyv2")
 check_type = 3
 remove_when_activated = true
@@ -134,7 +133,7 @@ settings_summary = "UPDATE QUEST:
 Quest: Stone Soup
 Checking if quest is complete"
 
-[node name="QuestActivatedSwitch2" parent="NPC_Quan/QuestActivatedSwitch3" instance=ExtResource("4_7igf3")]
+[node name="QuestActivatedSwitch2" parent="NPC_Quan/QuestActivatedSwitch3" unique_id=238366493 instance=ExtResource("4_7igf3")]
 position = Vector2(0, -18)
 react_to_global_signal = true
 linked_quest = ExtResource("9_2qmuh")
@@ -142,7 +141,7 @@ settings_summary = "UPDATE QUEST:
 Quest: Short Quest
 Checking if player has quest"
 
-[node name="QuestActivatedSwitch2" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2" instance=ExtResource("4_7igf3")]
+[node name="QuestActivatedSwitch2" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2" unique_id=1287594251 instance=ExtResource("4_7igf3")]
 check_type = 2
 remove_when_activated = true
 react_to_global_signal = true
@@ -152,16 +151,16 @@ settings_summary = "UPDATE QUEST:
 Quest: Stone Soup
 Check if player is on step: find the stone."
 
-[node name="DialogInteraction" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2" instance=ExtResource("12_fuafm")]
+[node name="DialogInteraction" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2" unique_id=1190735177 instance=ExtResource("12_fuafm")]
 
-[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction"]
+[node name="DialogText" type="Node" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction" unique_id=27822224]
 script = ExtResource("13_00dsy")
 text = "Thank you!! Off to make my soup!"
 npc_info = ExtResource("9_ayibn")
 
-[node name="QuestAdvanceTrigger" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction" instance=ExtResource("16_w1c3y")]
+[node name="QuestAdvanceTrigger" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction" unique_id=1162479849 instance=ExtResource("16_w1c3y")]
 position = Vector2(0, 27)
-signal_name = "selected"
+signal_name = "finished"
 linked_quest = ExtResource("9_2qmuh")
 quest_step = 1
 quest_complete = true
@@ -170,32 +169,32 @@ Quest: Stone Soup
 Step: 1 - find the stone.
 Complete: true"
 
-[node name="Node" type="Node" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction/QuestAdvanceTrigger"]
+[node name="Node" type="Node" parent="NPC_Quan/QuestActivatedSwitch3/QuestActivatedSwitch2/QuestActivatedSwitch2/DialogInteraction/QuestAdvanceTrigger" unique_id=59752135]
 script = SubResource("GDScript_64cus")
 
-[node name="PlayerSpawn" parent="." instance=ExtResource("8_owjp5")]
+[node name="PlayerSpawn" parent="." unique_id=764214951 instance=ExtResource("8_owjp5")]
 position = Vector2(254, 197)
 
-[node name="LevelTransition" parent="." instance=ExtResource("9_8ejge")]
+[node name="LevelTransition" parent="." unique_id=629888880 instance=ExtResource("9_8ejge")]
 position = Vector2(256, 310)
 level = "uid://wcg6pn0c8f2x"
 target_transition_area = "LevelTransition3"
 side = 3
 
-[node name="LevelTransition2" parent="." instance=ExtResource("9_8ejge")]
+[node name="LevelTransition2" parent="." unique_id=1929121804 instance=ExtResource("9_8ejge")]
 position = Vector2(512, 208)
 level = "uid://ccl1bjpdou83a"
 size = 3
 side = 1
 
-[node name="ItemDropper" parent="." instance=ExtResource("20_2qmuh")]
+[node name="ItemDropper" parent="." unique_id=2077451844 instance=ExtResource("20_2qmuh")]
 position = Vector2(217, 125)
 item_data = ExtResource("21_d1wt6")
 
-[node name="EnemyCounter" parent="." instance=ExtResource("18_64cus")]
+[node name="EnemyCounter" parent="." unique_id=1874297761 instance=ExtResource("18_64cus")]
 position = Vector2(110, 127)
 
-[node name="QuestAdvanceTrigger" parent="EnemyCounter" instance=ExtResource("16_w1c3y")]
+[node name="QuestAdvanceTrigger" parent="EnemyCounter" unique_id=1354840093 instance=ExtResource("16_w1c3y")]
 linked_quest = ExtResource("9_2qmuh")
 quest_step = 1
 settings_summary = "UPDATE QUEST:
@@ -203,9 +202,9 @@ Quest: Stone Soup
 Step: 1 - find the stone.
 Complete: false"
 
-[node name="Slime" parent="EnemyCounter" instance=ExtResource("19_ayibn")]
+[node name="Slime" parent="EnemyCounter" unique_id=1958524468 instance=ExtResource("19_ayibn")]
 hp = 10
 xp_reward = 7
 
+[connection signal="drop_collected" from="ItemDropper" to="EnemyCounter/QuestAdvanceTrigger" method="advance_quest"]
 [connection signal="enemies_defeated" from="EnemyCounter" to="ItemDropper" method="drop_item"]
-[connection signal="enemies_defeated" from="EnemyCounter" to="EnemyCounter/QuestAdvanceTrigger" method="advance_quest"]

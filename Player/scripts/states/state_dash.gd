@@ -9,6 +9,8 @@ class_name State_Dash extends State
 var direction : Vector2 = Vector2.ZERO
 var next_state : State = null
 var effect_timer : float = 0
+var dash_started : bool = false
+var was_invulnerable : bool = false
 
 
 func _ready():
@@ -18,12 +20,18 @@ func _ready():
 
 ## What happens when the player enters this State?
 func enter() -> void:
+	dash_started = false
+	was_invulnerable = player.invulnerable
+	next_state = null
+	
 	# Only allow dash if Ninja Suit is equipped (armor slot)
 	var equipment : Array = PlayerManager.INVENTORY_DATA.equipment_slots()
 	if equipment.size() > 0 and equipment[0] and equipment[0].item_data and equipment[0].item_data.name == "Ninja Suit":
+		dash_started = true
 		player.invulnerable = true
 		player.update_animation( "dash" )
-		player.animation_player.animation_finished.connect( _on_animation_finished )
+		if not player.animation_player.animation_finished.is_connected( _on_animation_finished ):
+			player.animation_player.animation_finished.connect( _on_animation_finished )
 		direction = player.direction
 		if direction == Vector2.ZERO:
 			direction = player.cardinal_direction * -1
@@ -40,8 +48,11 @@ func enter() -> void:
 
 ## What happens when the player exits this State?
 func exit() -> void:
-	player.invulnerable = false
-	player.animation_player.animation_finished.disconnect( _on_animation_finished )
+	if dash_started:
+		player.invulnerable = was_invulnerable
+	if player.animation_player.animation_finished.is_connected( _on_animation_finished ):
+		player.animation_player.animation_finished.disconnect( _on_animation_finished )
+	dash_started = false
 	next_state = null
 	pass
 
@@ -68,7 +79,8 @@ func handle_input( _event: InputEvent ) -> State:
 
 
 func _on_animation_finished( _anim_name : String ) -> void:
-	next_state = idle
+	if _anim_name.begins_with( "dash" ):
+		next_state = idle
 	pass
 
 

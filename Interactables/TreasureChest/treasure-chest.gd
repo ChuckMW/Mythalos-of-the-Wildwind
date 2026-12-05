@@ -39,15 +39,20 @@ func set_chest_state() -> void:
 func player_interact() -> void:
 	if is_open == true:
 		return
-	is_open = true
-	is_open_data.set_value()
-	print(is_open_data.value)
-	animation_player.play("open_chest")
-	if item_data and quantity > 0:
-		PlayerManager.INVENTORY_DATA.add_item( item_data, quantity )
-	else:
+	
+	if item_data == null or quantity <= 0:
 		printerr("No Items in Chest!")
 		push_error("No Items in Chest! Chest Name: ", name)
+		return
+	
+	# Do not open (or persist) the chest if the item cannot be added.
+	if not PlayerManager.INVENTORY_DATA.add_item( item_data, quantity ):
+		PlayerHud.queue_notification( "Inventory Full", item_data.name + " was left in the chest." )
+		return
+	
+	is_open = true
+	is_open_data.set_value()
+	animation_player.play("open_chest")
 	pass
 
 

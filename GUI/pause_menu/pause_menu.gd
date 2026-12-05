@@ -64,17 +64,21 @@ func hide_pause_menu() -> void:
 func _on_save_pressed() -> void:
 	if is_paused == false:
 		return
-	SaveManager.save_game()
-	hide_pause_menu()
+	if SaveManager.save_game():
+		hide_pause_menu()
+	else:
+		PlayerHud.queue_notification( "Save Failed", "Could not write the save file." )
 	pass
 
 
 func _on_load_pressed() -> void:
 	if is_paused == false:
 		return
-	SaveManager.load_game()
-	await LevelManager.level_load_started
-	hide_pause_menu()
+	var loaded : bool = await SaveManager.load_game()
+	if loaded:
+		hide_pause_menu()
+	else:
+		PlayerHud.queue_notification( "Load Failed", "Could not read the save file." )
 	pass
 
 
@@ -122,8 +126,6 @@ func preview_stats( item : ItemData ) -> void:
 func update_ability_items( items : Array[ String ] ) -> void:
 	var item_buttons : Array[ Node ] = %AbilityGridContainer.get_children()
 	for i in item_buttons.size():
-		if items[ i ] == "":
-			item_buttons[ i ].visible = false
-		else:
-			item_buttons[ i ].visible = true
+		var ability_name : String = items[ i ] if i < items.size() else ""
+		item_buttons[ i ].visible = ability_name != ""
 	pass
